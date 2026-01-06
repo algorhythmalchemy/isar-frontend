@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -8,13 +8,9 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -22,11 +18,9 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
@@ -39,13 +33,11 @@ function SustainabilityOutcomesAFC({
   Ref,
   FieldId,
 }) {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form10Field1, errorForm10Field1] = useField("form10Field1");
   const [form10Field3, errorForm10Field3] = useField("form10Field3"); // [{ year1, year2, year3 }]
   const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
@@ -85,6 +77,7 @@ function SustainabilityOutcomesAFC({
   }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = () => {
+    setLoading(true);
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
       .then((res) => {
         if (res) {
@@ -115,11 +108,15 @@ function SustainabilityOutcomesAFC({
 
           setFieldValue(
             "form10Field11",
-
             res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
           );
 
           setFieldValue(
@@ -149,11 +146,14 @@ function SustainabilityOutcomesAFC({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -163,38 +163,18 @@ function SustainabilityOutcomesAFC({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">10.1 Community Activities</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {"10.1 Community Activities"}
                 </Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "May be supplemented with newspaper reports of events"
-                        ),
-                        t(
-                          "Only extension activities for the benefit of the community will be considered"
-                        ),
-                        t("Exclude national festivals"),
+                        "May be supplemented with newspaper reports of events",
+                        "Only extension activities for the benefit of the community will be considered",
+                        "Exclude national festivals",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -214,9 +194,9 @@ function SustainabilityOutcomesAFC({
               {/* 10.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -237,9 +217,9 @@ function SustainabilityOutcomesAFC({
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -262,9 +242,9 @@ function SustainabilityOutcomesAFC({
               {/* 10.1.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -279,9 +259,7 @@ function SustainabilityOutcomesAFC({
                   name={form10Field5.name}
                   value={form10Field5.value}
                   option={[
-                    t(
-                      "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
-                    ),
+                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
                 />
               </Grid>
@@ -289,14 +267,14 @@ function SustainabilityOutcomesAFC({
               {/* 10.1.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -311,9 +289,7 @@ function SustainabilityOutcomesAFC({
                   name={form10Field7.name}
                   value={form10Field7.value}
                   option={[
-                    t(
-                      "Total number of community engagement activities conducted"
-                    ),
+                    "Total number of community engagement activities conducted",
                   ]}
                 />
               </Grid>
@@ -321,9 +297,9 @@ function SustainabilityOutcomesAFC({
               {/* 10.1.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -347,17 +323,13 @@ function SustainabilityOutcomesAFC({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority"
-                          ),
-                          t(
-                            "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided"
-                          ),
+                          "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
+                          "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -387,22 +359,10 @@ function SustainabilityOutcomesAFC({
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
-                      }}
+                      placeholder="upload supporting document"
                     />
 
                     {form10Field10Doc.value.length > 1 && (
@@ -480,16 +440,16 @@ function SustainabilityOutcomesAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.2 Water Conservation and Waste Management")}
+                {"10.2 Water Conservation and Waste Management"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -498,20 +458,18 @@ function SustainabilityOutcomesAFC({
                       "rejected"
                   }
                   QuestionId="10.2"
+                  otherDetailsName="form10Field11Other"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
-                    t(
-                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
-                    ),
-                    t("Waste water recycling and management"),
-                    t("Segregation of Solid Waste at Source"),
-                    t("Bio-Waste Management"),
-                    t("e-Waste Management"),
-                    // t("Bio-Medical Waste management"),
-                    t("Paper waste recycling"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
+                    "Waste water recycling and management",
+                    "Segregation of Solid Waste at Source",
+                    "Bio-Waste Management",
+                    "e-Waste Management",
+                    "Paper waste recycling",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -558,18 +516,14 @@ function SustainabilityOutcomesAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.3 Progressing towards Net Zero")}
+                {"10.3 Progressing towards Net Zero"}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t(
-                        "Diesel generator set as backup cannot be considered in this metric"
-                      ),
-                      t(
-                        "Bills for the purchase of equipments for the facilities claimed may be sought during verification"
-                      ),
+                      "Diesel generator set as backup cannot be considered in this metric",
+                      "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -580,9 +534,9 @@ function SustainabilityOutcomesAFC({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -595,13 +549,12 @@ function SustainabilityOutcomesAFC({
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
-                    t("Biogas plant"),
-                    // t("Wheeling to the Grid"),
-                    t("Sensor-based energy conservation"),
-                    t("Use of LED bulbs/ power efficient equipment"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Solar energy",
+                    "Biogas plant",
+                    "Sensor-based energy conservation",
+                    "Use of LED bulbs/ power efficient equipment",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -644,16 +597,16 @@ function SustainabilityOutcomesAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.4 Green Audits and Initiatives")}
+                {"10.4 Green Audits and Initiatives"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -665,11 +618,9 @@ function SustainabilityOutcomesAFC({
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    // t("Green Audit"),
-                    t("Energy Audit"),
-                    t("Maintaining Clean and Green Campus"),
-                    t("None of the above"),
-                    // t("Use of electric vehicles"),
+                    "Energy Audit",
+                    "Maintaining Clean and Green Campus",
+                    "None of the above",
                   ]}
                 />
               </Grid>

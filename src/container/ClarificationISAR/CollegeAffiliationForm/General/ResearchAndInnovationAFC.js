@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -7,24 +7,18 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
+import NaaCLoader from "@/components/NaaCLoader";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
 import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
@@ -37,13 +31,11 @@ function ResearchAndInnovationAFC({
   Ref,
   FieldId,
 }) {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form9External1, errorForm9External1] = useField("form9External1");
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
@@ -80,6 +72,7 @@ function ResearchAndInnovationAFC({
   }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
+    setLoading(true);
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
       .then((res) => {
         if (res) {
@@ -117,11 +110,14 @@ function ResearchAndInnovationAFC({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -131,40 +127,18 @@ function ResearchAndInnovationAFC({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.1 External Research Grants</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants other than research projects not to be considered",
-                      "Sponsorship to conferences / seminars, etc. to be avoided",
-                      "The duration of the grant period should fall within the assessment period",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.1 External Research Grants")}
+                  {"9.1 External Research Grants"}
                 </Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "Grants other than research projects not to be considered"
-                        ),
-                        t(
-                          "Sponsorship to conferences / seminars, etc. to be avoided"
-                        ),
-                        t(
-                          "The duration of the grant period should fall within the assessment period"
-                        ),
+                        "Grants other than research projects not to be considered",
+                        "Sponsorship to conferences / seminars, etc. to be avoided",
+                        "The duration of the grant period should fall within the assessment period",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -183,9 +157,9 @@ function ResearchAndInnovationAFC({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.1 Total grants received from government/non government sources such as industry, corporate houses, national and international bodies (for non- govt. grants not less than Rs. 25 thousand per project) for research project during the last three years."
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -203,17 +177,13 @@ function ResearchAndInnovationAFC({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "e-Copies of sanction letters for research by Government and nongovernment sources such as industry, corporate houses, international bodies"
-                          ),
-                          t(
-                            "Proof of bank transaction for grants received from non-government sources"
-                          ),
+                          "e-Copies of sanction letters for research by Government and nongovernment sources such as industry, corporate houses, international bodies",
+                          "Proof of bank transaction for grants received from non-government sources",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -243,22 +213,10 @@ function ResearchAndInnovationAFC({
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
+                      placeholder="upload supporting document"
                     />
 
                     {form9External2Doc.value.length > 1 && (
@@ -330,19 +288,15 @@ function ResearchAndInnovationAFC({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.2 Research Publications</Typography>
-              <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.2 Research Publications")}
+                  {"9.2 Research Publications"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Calendar year publications to be considered (Jan-Dec)"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -356,14 +310,14 @@ function ResearchAndInnovationAFC({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -382,14 +336,14 @@ function ResearchAndInnovationAFC({
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -407,21 +361,15 @@ function ResearchAndInnovationAFC({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "List and links of papers published in journals listed in Scopus/WoS + Total No. of publications- Peer- reviewed conference proceedings"
-                          ),
-                          t(
-                            "Links directing to the journal source-cite website in case of digital journals"
-                          ),
-                          t(
-                            "First page of books/chapters showing author affiliation and ISBN to be provided"
-                          ),
-                          t("Any other document in support the claim, if any"),
+                          "List and links of papers published in journals listed in Scopus/WoS + Total No. of publications- Peer- reviewed conference proceedings",
+                          "Links directing to the journal source-cite website in case of digital journals",
+                          "First page of books/chapters showing author affiliation and ISBN to be provided",
+                          "Any other document in support the claim, if any",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -451,22 +399,10 @@ function ResearchAndInnovationAFC({
                       namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
                       namePurpose={`form9External5Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External5Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External5Doc: updated }));
-                      }}
+                      placeholder="upload supporting document"
                     />
 
                     {form9External5Doc.value.length > 1 && (

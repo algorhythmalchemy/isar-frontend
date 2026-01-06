@@ -178,15 +178,9 @@ function GovernanceAndAdministrationTEIAFC({
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    // t(
-                    //   "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    // ),
-
                     "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
                     "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
-                    // t(
-                    //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    // ),
+
                     "None of the above",
                   ]}
                 />
@@ -321,9 +315,7 @@ function GovernanceAndAdministrationTEIAFC({
                     "IQAS/IQAC involves all relevant stakeholders.",
                     " IQAC/IQAS intertwines its activities through various committees of the institution ",
                     "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc.",
-                    // t(
-                    //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    // ),
+
                     "Practice of Quality Circles",
                     "None of the above",
                   ]}
@@ -550,7 +542,6 @@ function GovernanceAndAdministrationTEIAFC({
                     "Complaints committee",
                     "Anti-Ragging Cell",
                     "Grievance redressal Cell",
-                    // t("Ombudsperson"),
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
                     "Any other, please specify",
@@ -622,12 +613,8 @@ function GovernanceAndAdministrationTEIAFC({
                     "ABC implementation",
                     "Administration including complaint management and paperless office",
                     "Finance and Accounts through digital systems",
-                    // (
-                    //   "Student Admission and Support through e-governance platforms"
-                    // ),
-                    // ("Digital services in augmenting examination section"),
+
                     "Use of e-governance/Institutional MIS/ERP or similar platform",
-                    // t("Secured IT System"),
                     "Any other, please specify",
                     "None of the above",
                   ]}

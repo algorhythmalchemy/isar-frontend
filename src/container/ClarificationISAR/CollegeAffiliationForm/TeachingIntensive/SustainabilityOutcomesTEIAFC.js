@@ -470,7 +470,6 @@ function SustainabilityOutcomesTEIAFC({
                     "Segregation of Solid Waste at Source",
                     "Bio-Waste Management",
                     "e-Waste Management",
-                    // t("Bio-Medical Waste management"),
                     "Paper waste recycling",
                     "Any other to be specified",
                     "None of the above",
@@ -555,7 +554,6 @@ function SustainabilityOutcomesTEIAFC({
                   options={[
                     "Solar energy / Wind energy",
                     "Biogas plant",
-                    // t("Wheeling to the Grid"),
                     "Sensor-based energy conservation",
                     "Use of LED bulbs/ power efficient equipment",
                     "Any other, please specify",
@@ -626,7 +624,6 @@ function SustainabilityOutcomesTEIAFC({
                     "Energy Audit",
                     "Green Audit",
                     "Maintaining Clean and Green Campus",
-                    // t("Use of electric vehicles"),
                     "None of the above",
                   ]}
                 />

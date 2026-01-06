@@ -7,12 +7,15 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
+
 import CheckIcon from "@mui/icons-material/Check";
+
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
+
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import {
   submitCurriculum,
@@ -26,7 +29,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 import { stepSchemas } from "./ValidationsAFC";
 
@@ -84,8 +86,11 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
+
     const payload = {
       status: "r2-marking-pending",
     };
@@ -112,6 +117,8 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -135,12 +142,12 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           id: 1,
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 3,
           form: CurriculumAFC,
           total: curriculumFormCount,
@@ -150,7 +157,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 2,
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesAFC,
           total: facultyFormCount,
@@ -160,7 +167,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 3,
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 4,
           form: InfrastructureAFC,
           total: infrastructureFormCount,
@@ -170,7 +177,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 4,
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesAFC,
           total: financialFormCount,
@@ -180,12 +187,12 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           id: 5,
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 4,
           form: LearningAndTeachingAFC,
           total: learningTeachingFormCount,
@@ -195,7 +202,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 6,
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularAFC,
           total: extendedFormCount,
@@ -205,7 +212,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 7,
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 7,
           form: GovernanceAndAdministrationAFC,
           total: governanceFormCount,
@@ -215,12 +222,12 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           id: 8,
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 5,
           form: StudentOutcomesAFC,
           total: studentOutcomesFormCount,
@@ -230,7 +237,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 9,
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 2,
           form: ResearchAndInnovationAFC,
           total: researchInnovationFormCount,
@@ -240,7 +247,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 10,
           key: "sustainability",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
+          title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
           form: SustainabilityOutcomesAFC,
           total: sustainabilityFormCount,
@@ -249,19 +256,6 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       ],
     },
-    // {
-    //   header: t("D. Extended Attribute"),
-    //   sections: [
-    //     {
-    //       key: "uniqueness",
-    //       title: t("11. Uniqueness‑Impact/Situatedness"),
-    //       questions: 1,
-    //       form: UniquenessImpactAFC,
-    //       total: uniquenessFormCount,
-    //       setCount: setUniquenessFormCount,
-    //     },
-    //   ],
-    // },
   ];
 
   useEffect(() => {
@@ -272,8 +266,8 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       });
     }
   }, [FieldId]);
-
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -284,20 +278,26 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         setCurriculumFormCount(3);
         // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -306,22 +306,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setCurriculumFormCount(3);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFacultyResources(
         payload,
@@ -330,22 +336,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setFacultyFormCount(3);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitInfrastructure(
         payload,
@@ -354,22 +366,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setInfrastructureFormCount(4);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -378,22 +396,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setFinancialFormCount(1);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -402,22 +426,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setLearningTeachingFormCount(4);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -426,22 +456,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setExtendedFormCount(6);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -450,22 +486,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setGovernanceFormCount(7);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -474,22 +516,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setStudentOutcomesFormCount(5);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -498,22 +546,28 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setResearchInnovationFormCount(2);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -522,18 +576,22 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       );
       if (res) {
         setSustainabilityFormCount(4);
-        // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", err);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -661,6 +719,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
           id: "3.2",
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
+          expenditureYearWise: stepValues?.form3Infrastructure4,
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -782,9 +841,10 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            interCollegiate: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -810,8 +870,8 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -923,10 +983,10 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
           curricularAndSportsAwardsCount: stepValues?.form8Student14,
           supportingDocuments: stepValues?.form8Student15Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.5",
-          supportingDocuments: stepValues?.form8Student16Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.5",
+        //   supportingDocuments: stepValues?.form8Student16Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegeAFCCurrentStep == 9) {
@@ -962,6 +1022,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -996,6 +1057,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Formik
         initialValues={{
           ...valuesA,
@@ -1102,8 +1164,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                {t("Answered")}: {item?.total} /{" "}
-                                {item.questions}
+                                {"Answered"}: {item?.total} / {item.questions}
                               </Typography>
                             )}
                           </Box>

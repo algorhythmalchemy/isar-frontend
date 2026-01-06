@@ -606,7 +606,7 @@ const InfrastructureTEIAFC = ({
                   <InputTextField
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["3.4"]?.review2?.reviewer2Decision !=

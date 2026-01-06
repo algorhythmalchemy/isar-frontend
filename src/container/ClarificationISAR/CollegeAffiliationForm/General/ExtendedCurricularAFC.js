@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -8,13 +8,9 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -24,10 +20,9 @@ import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
-
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
@@ -42,13 +37,11 @@ const ExtendedCurricularAFC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form6Field1, errorForm6Field1] = useField("form6Field1");
   const [form6Field2, errorForm6Field2] = useField("form6Field2");
   const [form6Field3, errorForm6Field3] = useField("form6Field3");
@@ -99,6 +92,7 @@ const ExtendedCurricularAFC = ({
   }, [InstId, FieldId]);
 
   const fetchExtendedCurricular = () => {
+    setLoading(true);
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.AFFILIATE)
       .then((res) => {
         if (res) {
@@ -221,7 +215,20 @@ const ExtendedCurricularAFC = ({
           );
           setFieldValue(
             "form6Field12Doc",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
+              null &&
+              res?.communityAndHealth?.villageAdopted?.supportingDocuments
+                ?.length > 0
+              ? res?.communityAndHealth?.villageAdopted?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "6.6.3",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -230,11 +237,14 @@ const ExtendedCurricularAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -246,7 +256,7 @@ const ExtendedCurricularAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.1 Domain-related Clubs and Activities")}
+                {"6.1 Domain-related Clubs and Activities"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -254,7 +264,7 @@ const ExtendedCurricularAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.1.1 Institution has established domain-related clubs")}
+                  {"6.1.1 Institution has established domain-related clubs"}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -266,17 +276,11 @@ const ExtendedCurricularAFC = ({
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
-                    t("Domain Clubs"),
-                    t(
-                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in such activities conducted by the clubs "
-                    ),
-                    t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ),
-                    t("None of the above"),
+                    "Domain Clubs",
+                    "Hackathons, Workshops, Seminars, any other activities conducted by the clubs",
+                    "Participation of other institutions in such activities conducted by the clubs ",
+                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -315,7 +319,7 @@ const ExtendedCurricularAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.2 Cultural Clubs, Activities and Festivals")}
+                {"6.2 Cultural Clubs, Activities and Festivals"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -323,7 +327,7 @@ const ExtendedCurricularAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.2.1 Institution has established cultural clubs")}
+                  {"6.2.1 Institution has established cultural clubs"}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -335,17 +339,11 @@ const ExtendedCurricularAFC = ({
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    t("Cultural Clubs"),
-                    t(
-                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in the activities of the clubs"
-                    ),
-                    t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
-                    t("None of the above"),
+                    "Cultural Clubs",
+                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
+                    "Participation of other institutions in the activities of the clubs",
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -385,21 +383,21 @@ const ExtendedCurricularAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.3 Mental Well-being Clubs and Activities")}
+                {"6.3 Mental Well-being Clubs and Activities"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Attendance certificates of selected student's and faculty members may be sought during verification"
-                )}
+                }
               />
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.3.1 Activities or clubs involved in promoting mental well- being for students/faculty/staff"
-                  )}
+                  }
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -411,12 +409,12 @@ const ExtendedCurricularAFC = ({
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[
-                    t("Yoga"),
-                    t("Counselling"),
-                    t("Meditation"),
-                    t("Mentoring"),
-                    t("Availability of trained counsellors"),
-                    t("None of the above"),
+                    "Yoga",
+                    "Counselling",
+                    "Meditation",
+                    "Mentoring",
+                    "Availability of trained counsellors",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -455,30 +453,30 @@ const ExtendedCurricularAFC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("6.4 Value Education")} </Typography>
+              <Typography variant="h6">{"6.4 Value Education"} </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.4.1Number of courses on Value Education (non-credit) during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form6Field4.name}
                     value={form6Field4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
@@ -489,16 +487,16 @@ const ExtendedCurricularAFC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.4.2 Number of lectures/seminars on Value Education during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form6Field5.name}
                     value={form6Field5.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
@@ -509,18 +507,14 @@ const ExtendedCurricularAFC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Documents"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "List of courses offers related to Value Education certified by the competent authority"
-                          ),
-                          t(
-                            "Circular, time table, syllabus, attendance of student's participation may be asked during verification"
-                          ),
-                          t("Proofs for lectures/ seminars on Value Education"),
+                          "List of courses offers related to Value Education certified by the competent authority",
+                          "Circular, time table, syllabus, attendance of student's participation may be asked during verification",
+                          "Proofs for lectures/ seminars on Value Education",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -552,19 +546,7 @@ const ExtendedCurricularAFC = ({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
-                      }}
+                      placeholder="upload supporting document"
                     />
 
                     {form6Field6Doc.value.length > 1 && (
@@ -637,21 +619,15 @@ const ExtendedCurricularAFC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                6.5 Sports Clubs/Teams and Activities
-              </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("6.5 Sports Clubs/Teams and Activities")}
+                  {"6.5 Sports Clubs/Teams and Activities"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -665,9 +641,9 @@ const ExtendedCurricularAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "Percentage of students who participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl
@@ -689,9 +665,9 @@ const ExtendedCurricularAFC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.5.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <LevelTableFieldAffiliated
                   disabled={
@@ -705,11 +681,11 @@ const ExtendedCurricularAFC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Documents"}</Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Certified list of students who participated in sports events organized by other institutions at the State, Regional and National"
-                    )}
+                    }
                   />
                 </Box>
 
@@ -734,22 +710,10 @@ const ExtendedCurricularAFC = ({
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
-                      }}
+                      placeholder="upload supporting document"
                     />
 
                     {form6Field9Doc.value.length > 1 && (
@@ -823,21 +787,15 @@ const ExtendedCurricularAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.6 Community Focused Activities")}
+                {"6.6 Community Focused Activities"}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t(
-                        "Sample Certified reports on the activities conducted may be asked"
-                      ),
-                      t(
-                        "Geo-tagged Photographs, media articles for randomly selected social awareness activities conducted with dates and captions year-wise may be asked during verification"
-                      ),
-                      t(
-                        "Relevant documents for adoption of villages, geotagged photographs may be asked during verification"
-                      ),
+                      "Sample Certified reports on the activities conducted may be asked",
+                      "Geo-tagged Photographs, media articles for randomly selected social awareness activities conducted with dates and captions year-wise may be asked during verification",
+                      "Relevant documents for adoption of villages, geotagged photographs may be asked during verification",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -849,9 +807,9 @@ const ExtendedCurricularAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.6.1 Community focused  social awareness activities conducted by the institution on communities can be illustrated through   "
-                  )}
+                  }
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -864,26 +822,26 @@ const ExtendedCurricularAFC = ({
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    t("Improved gender ratio"),
-                    t("Improved GER"),
-                    t("Clean Village"),
-                    t("Disease-free village"),
-                    t("Awareness on finiteness of resources"),
-                    t("Constitutional awareness"),
-                    t("Eco-friendly communities/villages"),
-                    t("Improved literacy levels"),
-                    t("Empowered women communities"),
-                    t("School reach-out programmes"),
-                    t("Energy literacy awareness"),
-                    t("Electoral literacy"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Improved gender ratio",
+                    "Improved GER",
+                    "Clean Village",
+                    "Disease-free village",
+                    "Awareness on finiteness of resources",
+                    "Constitutional awareness",
+                    "Eco-friendly communities/villages",
+                    "Improved literacy levels",
+                    "Empowered women communities",
+                    "School reach-out programmes",
+                    "Energy literacy awareness",
+                    "Electoral literacy",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.6.2 Health and Hygiene-related activities")}
+                  {"6.6.2 Health and Hygiene-related activities"}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -895,11 +853,11 @@ const ExtendedCurricularAFC = ({
                   name="form6Field11"
                   value={form6Field11.value}
                   options={[
-                    t("Medical camps"),
-                    t("Blood donation camps"),
-                    t("Promoting village sports"),
-                    t("Educating rural students"),
-                    t("None of the above"),
+                    "Medical camps",
+                    "Blood donation camps",
+                    "Promoting village sports",
+                    "Educating rural students",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -929,24 +887,29 @@ const ExtendedCurricularAFC = ({
                 {form6Field12?.value?.toString() == "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+                      <Typography>{"Supporting Documents"}</Typography>
                     </Box>
-                    <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
-                      QuestionId={"6.6.3"}
-                      namePurpose={`${form6Field12Doc.name}.purpose`}
-                      nameFile={`${form6Field12Doc.name}.fileId`}
-                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                    />
+
+                    {form6Field12Doc.value.map((item, idx) => (
+                      <Box key={idx}>
+                        <SupportingDocument
+                          disabled={
+                            disabled ||
+                            QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
+                          QuestionId={"6.6.3"}
+                          nameFile={`form6Field12Doc[${idx}].fileId`}
+                          namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                          namePurpose={`form6Field12Doc[${idx}].purpose`}
+                          value={item.fileId}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="upload supporting document"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>

@@ -50,7 +50,7 @@ function ExtendedProfileTEIAFC({
   const fetchExtendedProfile = () => {
     setLoading(true);
 
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.TEI_COLLEGE)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [

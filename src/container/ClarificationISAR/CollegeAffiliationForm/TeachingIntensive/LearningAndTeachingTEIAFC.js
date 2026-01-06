@@ -180,9 +180,7 @@ const LearningAndTeachingTEIAFC = ({
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    // ("Collaborative and Cooperative Learning"),
                     "Individual learning/self-study",
-                    // t("Technology-based learning"),
                     "Peer teaching",
                     "Problem-based Learning",
                     "Role Play",
@@ -266,7 +264,6 @@ const LearningAndTeachingTEIAFC = ({
                     "Submission of Assignments",
                     "Assessment of outcomes",
                     "Online Demonstration",
-                    // t("Blended learning support"),
                     "No. LMS facility ",
                   ]}
                 />
@@ -493,7 +490,6 @@ const LearningAndTeachingTEIAFC = ({
                   options={[
                     "Remedial Teaching",
                     "Bridge Courses",
-                    // t("Advanced Courses"),
                     "Language Proficiency Courses",
                     "Teaching and writing examinations in Bharatiya Bhashas",
                     "Providing textbooks in Bharatiya Bhashas",

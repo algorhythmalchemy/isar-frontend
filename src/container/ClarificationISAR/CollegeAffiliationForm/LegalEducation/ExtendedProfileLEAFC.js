@@ -54,7 +54,7 @@ function ExtendedProfileLEAFC({
   const fetchExtendedProfile = () => {
     setLoading(true);
 
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);
