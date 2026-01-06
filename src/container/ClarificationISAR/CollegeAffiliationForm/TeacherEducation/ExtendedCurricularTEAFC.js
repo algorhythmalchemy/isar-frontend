@@ -458,6 +458,27 @@ const ExtendedCurricularTEAFC = ({
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["6.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.3"
+                />
+              )}
+
+            {QuestionData?.["6.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

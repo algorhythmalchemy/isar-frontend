@@ -200,6 +200,7 @@ const CommunityEngagementATC = ({
           form: ExtendedCurricularATC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
+          questionData: data?.["b"]?.["6"]?.questions,
         },
         {
           key: "governance",

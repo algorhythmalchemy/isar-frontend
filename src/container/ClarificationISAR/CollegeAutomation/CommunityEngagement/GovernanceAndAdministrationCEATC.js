@@ -74,7 +74,7 @@ const GovernanceAndAdministrationCEATC = ({
     if (isValidInstId) {
       fetchGovernanceAndAdministration();
     }
-  }, [InstIdm, FieldId]);
+  }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = () => {
     setLoading(true);
