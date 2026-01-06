@@ -279,7 +279,6 @@ export default function BasicEligibilityCollege({
             formik.values.bostugrad === "yes" && formik.values.startYear2,
         },
       };
-      // console.log(basicEligibility);
       saveBasicEligibilityData(basicEligibility, userRegId);
     },
   });

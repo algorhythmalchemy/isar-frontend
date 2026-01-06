@@ -60,7 +60,6 @@ function ExtendedProfileCEAFC({
       .then((res) => {
         setCountValue(3);
         if (res) {
-          console.log(res);
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,

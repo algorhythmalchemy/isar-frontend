@@ -169,7 +169,6 @@ const ExtendedProfileTEAFC = () => {
     setLoading(true);
     getExtendedProfile(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
-        console.log(res);
         if (res) {
           formik.setValues({
             lastThreeYearStudentsCountYear1:

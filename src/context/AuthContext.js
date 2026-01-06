@@ -121,7 +121,7 @@ export const AuthProvider = ({ children }) => {
               const res = await getInstitutestatusByType(token?.family_name);
               setInstituteData(res);
             } catch (error) {
-              console.log(error);
+              console.error(error);
             }
           }
 

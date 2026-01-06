@@ -90,7 +90,7 @@ export default function AddNewAssessors() {
         }
       })
       .catch((err) => {
-        console.log("Errr", err);
+        console.error(err);
       })
       .finally(() => {
         setLoading(false);

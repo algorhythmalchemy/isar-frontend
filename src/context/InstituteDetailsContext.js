@@ -8,8 +8,6 @@ const InstituteDetailsContext = createContext(null);
 // 2. Create the Provider component
 export const InstituteDetailsProvider = ({ children }) => {
   const { userInfo } = useAuth();
-  console.log("userInfo123333", userInfo?.given_name);
-
   const userRegId = userInfo?.family_name;
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(true);

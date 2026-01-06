@@ -52,7 +52,6 @@ const DashboardHEI = () => {
         setLoading(true);
         const responseData = await getDashboardStatistics();
         const response = responseData.data.dashboard;
-        // console.log(response);
         if (response && response.success) {
           const transformedData = {
             cards: response.data.cards.map((card) => ({

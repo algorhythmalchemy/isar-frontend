@@ -37,8 +37,6 @@ const DataRow = ({ label, value }) => (
 
 // Helper to format values for display
 const formatDisplayValue = (value, fieldType) => {
-  console.log("Full file Url", value);
-
   if (value === null || value === undefined || value === "") return "N/A";
   if (fieldType === "file") {
     if (typeof value !== "string" || value.trim() === "") {

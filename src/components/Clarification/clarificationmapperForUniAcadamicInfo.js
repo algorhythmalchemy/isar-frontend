@@ -48,15 +48,11 @@ const deepGet = (obj, path) => {
 
 const buildClarificationPayload = (formikValues = {}, fieldPathMap = {}) => {
   const result = {};
-  console.log("clarificationValue", formikValues, fieldPathMap);
-
   const clarificationData = formikValues.clarificationData || {};
   for (const [formikFieldKey, clarificationValue] of Object.entries(
     clarificationData
   )) {
     // if (!clarificationValue?.isClarificationRequired) continue;
-    console.log("clarificationValue", clarificationValue);
-
     for (const [templateKey, destinationTemplate] of Object.entries(
       fieldPathMap
     )) {

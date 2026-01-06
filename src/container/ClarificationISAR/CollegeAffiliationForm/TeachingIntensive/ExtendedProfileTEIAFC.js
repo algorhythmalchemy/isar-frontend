@@ -62,7 +62,6 @@ function ExtendedProfileTEIAFC({
     getExtendedProfile(InstId, API_VARIANT_TYPE?.TEI_COLLEGE)
       .then((res) => {
         if (res) {
-          console.log(res);
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,

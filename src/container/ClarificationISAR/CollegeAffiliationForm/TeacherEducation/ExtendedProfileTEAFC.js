@@ -56,7 +56,6 @@ function ExtendedProfileTEAFC({
         setLoading(true);
         setCountValue(4);
         if (res) {
-          console.log(res, "res");
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,

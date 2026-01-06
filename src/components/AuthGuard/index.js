@@ -250,9 +250,7 @@ export default function AuthGuard({ children }) {
       }
 
       try {
-        if (debug)
-          // console.log(`[AuthGuard] Redirecting to ${path} - ${reason}`);
-          lastRedirectTime.current = now;
+        if (debug) lastRedirectTime.current = now;
         redirectAttemptsRef.current += 1;
         await router.replace(path);
         return true;

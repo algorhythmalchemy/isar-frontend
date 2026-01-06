@@ -53,7 +53,6 @@ function ExtendedProfileMDAFC({
     getExtendedProfile(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)
       .then((res) => {
         if (res) {
-          console.log(res);
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,

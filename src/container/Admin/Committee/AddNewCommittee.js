@@ -90,7 +90,7 @@ export default function AddNewCommittee() {
         }
       })
       .catch((err) => {
-        console.log("Errr", err);
+        // console.log("Errr", err);
       })
       .finally(() => {
         setLoading(false);

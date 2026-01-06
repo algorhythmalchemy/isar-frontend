@@ -704,7 +704,6 @@ const ChatBot = () => {
   };
 
   const getFreeSlots = (domain) => {
-    console.log(availableAgents);
     const agent = availableAgents.find((a) => a.domain === domain);
     return agent ? agent.total_free_slots : 0;
   };
@@ -1322,11 +1321,6 @@ const ChatBot = () => {
             "chatSessionId",
             chatUser.currentSession.chatSessionId
           );
-          // console.log(
-          //   "New chat session started after reload : ",
-          //   userId,
-          //   token
-          // );
         } catch (error) {
           console.error("Error starting new chat session:", error);
         }

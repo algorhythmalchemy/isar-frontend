@@ -900,7 +900,6 @@ export default function RegistrationsUniversity() {
 
   useEffect(() => {
     if (authenticated && activeStep === 3 && formik.values?.step3 !== null) {
-      console.log("activeStep", activeStep);
       getinstitutedData();
     }
   }, [authenticated]);

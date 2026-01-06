@@ -30,9 +30,6 @@ const MainContent = ({ activeView, clarificationData }) => {
   const { notify } = useNotifier();
   const [error, setError] = useState(false);
   const institutionData = userInfo?.instituteId;
-
-  // console.log("previewData1235468", previewData);
-
   useEffect(() => {
     if (institutionData) {
       dispatch(setLoader(true));

@@ -243,8 +243,6 @@ const QAFHSU = () => {
     uniqueness: false,
   });
 
-  // console.log("checkQAFStatus--> ", checkQAFStatus);
-
   const handleFormLoadComplete = (statusKey) => {
     setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
   };
@@ -1532,23 +1530,6 @@ const QAFHSU = () => {
         enableReinitialize
       >
         {({ isSubmitting, submitForm }) => {
-          {
-            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
-          useEffect(() => {
-            // `submitCount` is a number that increments each time submission is attempted.
-            // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
-            // We then check if the `errors` object is not empty.
-            if (submitCount > 0 && Object.keys(errors).length > 0) {
-              console.log("--- FORM VALIDATION FAILED ---");
-              console.log("Current Step:", HSUniversityCurrentStep);
-              console.log("Validation Errors:", errors);
-              notify({
-                message: "Please fill out all required fields correctly.",
-                variant: "error",
-              });
-            }
-          }, [submitCount]); // This effect runs whenever submitCount changes */
-          }
           return (
             <Form>
               {sectionGroups.map((group, gi) => (

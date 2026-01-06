@@ -41,7 +41,6 @@ const SummaryTableHEI = ({
   const institutionType = previewData?.basicDetails?.institutionType;
   const STRIPE_COLOR = "#F2F5FB"; // light stripe
   const NORMAL_COLOR = "#fff";
-  console.log(status, "status");
 
   // 1. MODIFICATION: Change the data structure to be grouped by section
   const groupedTableData = useMemo(() => {

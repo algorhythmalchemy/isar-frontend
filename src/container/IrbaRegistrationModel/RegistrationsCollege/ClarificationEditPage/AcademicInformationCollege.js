@@ -1117,7 +1117,7 @@ export default function AcademicInformationCollege({
         }
       })
       .catch((err) => {
-        // console.log(":Errror fetchAllStates", err);
+        console.error(err);
       })
       .finally(() => {});
   };
@@ -1175,7 +1175,6 @@ export default function AcademicInformationCollege({
 
   const handleUploadSuccess = (response, fieldName) => {
     if (response?.data?.mediaId) {
-      // console.log("mediaid", response?.data?.mediaId);
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
@@ -1190,7 +1189,6 @@ export default function AcademicInformationCollege({
     formData.append("file", file);
     formData.append("mediaPurpose", "testing");
     // formData.append('userId', instituteDetails.id);
-    // console.log('fomrData', formData);
     const existingMediaId = formik.values?.[`${fieldName}FileId`];
     const UpdatedFormData = new FormData();
     if (existingMediaId) {
