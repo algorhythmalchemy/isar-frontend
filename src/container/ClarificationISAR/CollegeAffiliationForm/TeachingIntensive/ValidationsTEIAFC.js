@@ -255,6 +255,9 @@ export const stepSchemas = [
           }),
         })
       ),
+    form3Infrastructure4: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure8: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -572,20 +575,28 @@ export const stepSchemas = [
         })
       ),
     form6Field12: Yup.boolean().required("Please select Yes or No"),
-    form6Field12Doc: Yup.object().shape({
-      purpose: Yup.string().when("form6Field12", {
-        is: true,
-        then: (schema) =>
-          schema.required("Purpose is required when it is selected"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      fileId: Yup.string().when("form6Field12", {
-        is: true,
-        then: (schema) => schema.required("Please upload a file"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      questionId: Yup.string(),
-      previewUrl: Yup.string(),
+    form6Field12Doc: Yup.array().when("form6Field12", {
+      is: true,
+      then: () =>
+        Yup.array()
+          .of(
+            Yup.object().shape({
+              purpose: Yup.string().required(
+                "Purpose is required when selected"
+              ),
+
+              fileId: Yup.string().required("Please upload a file"),
+            })
+          )
+          .min(1, "At least one document is required"),
+
+      otherwise: () =>
+        Yup.array().of(
+          Yup.object().shape({
+            purpose: Yup.string().notRequired(),
+            fileId: Yup.string().notRequired(),
+          })
+        ),
     }),
     form6Field4: Yup.string()
       .required("This field is required")
@@ -976,6 +987,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form9External5Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form9External2Doc: Yup.array()
       .of(
         Yup.object().shape({

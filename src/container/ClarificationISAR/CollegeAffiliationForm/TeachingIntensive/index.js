@@ -7,11 +7,14 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
+
 import CheckIcon from "@mui/icons-material/Check";
+
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
+import NaaCLoader from "@/components/NaaCLoader";
+
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -73,8 +76,6 @@ const TeachingIntensiveAFC = ({
   SectinKey,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -96,8 +97,10 @@ const TeachingIntensiveAFC = ({
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
     const payload = {
       status: "r2-marking-pending",
     };
@@ -124,6 +127,8 @@ const TeachingIntensiveAFC = ({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -147,12 +152,12 @@ const TeachingIntensiveAFC = ({
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           id: 1,
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 3,
           form: CurriculumTEIAFC,
           total: curriculumFormCount,
@@ -162,7 +167,7 @@ const TeachingIntensiveAFC = ({
         {
           id: 2,
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesTEIAFC,
           total: facultyFormCount,
@@ -172,7 +177,7 @@ const TeachingIntensiveAFC = ({
         {
           id: 3,
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 4,
           form: InfrastructureTEIAFC,
           total: infrastructureFormCount,
@@ -182,7 +187,7 @@ const TeachingIntensiveAFC = ({
         {
           id: 4,
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesTEIAFC,
           total: financialFormCount,
@@ -192,12 +197,12 @@ const TeachingIntensiveAFC = ({
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           id: 5,
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 4,
           form: LearningAndTeachingTEIAFC,
           total: learningTeachingFormCount,
@@ -207,7 +212,7 @@ const TeachingIntensiveAFC = ({
         {
           id: 6,
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularTEIAFC,
           total: extendedFormCount,
@@ -217,7 +222,7 @@ const TeachingIntensiveAFC = ({
         {
           id: 7,
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 7,
           form: GovernanceAndAdministrationTEIAFC,
           total: governanceFormCount,
@@ -227,12 +232,12 @@ const TeachingIntensiveAFC = ({
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           id: 8,
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 5,
           form: StudentOutcomesTEIAFC,
           total: studentOutcomesFormCount,
@@ -242,7 +247,7 @@ const TeachingIntensiveAFC = ({
         {
           id: 9,
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 2,
           form: ResearchAndInnovationTEIAFC,
           total: researchInnovationFormCount,
@@ -252,7 +257,7 @@ const TeachingIntensiveAFC = ({
         {
           id: 10,
           key: "sustainability",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
+          title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
           form: SustainabilityOutcomesTEIAFC,
           total: sustainabilityFormCount,
@@ -273,6 +278,7 @@ const TeachingIntensiveAFC = ({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -283,20 +289,27 @@ const TeachingIntensiveAFC = ({
         setCurriculumFormCount(3);
         // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitCurriculum(
         payload,
@@ -305,30 +318,28 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setCurriculumFormCount(3);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFacultyResources(
         payload,
@@ -348,19 +359,25 @@ const TeachingIntensiveAFC = ({
         });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -369,30 +386,27 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setInfrastructureFormCount(4);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -401,30 +415,27 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setFinancialFormCount(1);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -433,30 +444,27 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setLearningTeachingFormCount(4);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -465,30 +473,27 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setExtendedFormCount(6);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -497,30 +502,27 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setGovernanceFormCount(7);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -529,30 +531,28 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setStudentOutcomesFormCount(5);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -561,30 +561,27 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setResearchInnovationFormCount(2);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -593,26 +590,22 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setSustainabilityFormCount(4);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -643,7 +636,7 @@ const TeachingIntensiveAFC = ({
         sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
       };
       submitCurriculumForm0(payload);
-    } else if (collegeAFCCurrentStep == 0) {
+    } else if (collegeAFCCurrentStep == 1) {
       // Curriculum Form
       const form1PayLoad = {
         academicEnrichment: {
@@ -671,7 +664,7 @@ const TeachingIntensiveAFC = ({
         },
       };
       submitCurriculumForm1(form1PayLoad);
-    } else if (collegeAFCCurrentStep == 1) {
+    } else if (collegeAFCCurrentStep == 2) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
@@ -700,7 +693,7 @@ const TeachingIntensiveAFC = ({
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (collegeAFCCurrentStep == 2) {
+    } else if (collegeAFCCurrentStep == 3) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -760,7 +753,7 @@ const TeachingIntensiveAFC = ({
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (collegeAFCCurrentStep == 3) {
+    } else if (collegeAFCCurrentStep == 4) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         revenueData: {
@@ -777,7 +770,7 @@ const TeachingIntensiveAFC = ({
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (collegeAFCCurrentStep == 4) {
+    } else if (collegeAFCCurrentStep == 5) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
@@ -822,7 +815,7 @@ const TeachingIntensiveAFC = ({
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
-    } else if (collegeAFCCurrentStep == 5) {
+    } else if (collegeAFCCurrentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -891,14 +884,14 @@ const TeachingIntensiveAFC = ({
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
-    } else if (collegeAFCCurrentStep == 6) {
+    } else if (collegeAFCCurrentStep == 7) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -972,7 +965,7 @@ const TeachingIntensiveAFC = ({
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (collegeAFCCurrentStep == 7) {
+    } else if (collegeAFCCurrentStep == 8) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -1010,7 +1003,7 @@ const TeachingIntensiveAFC = ({
         // },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (collegeAFCCurrentStep == 8) {
+    } else if (collegeAFCCurrentStep == 9) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
@@ -1026,7 +1019,7 @@ const TeachingIntensiveAFC = ({
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (collegeAFCCurrentStep == 9) {
+    } else if (collegeAFCCurrentStep == 10) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -1043,6 +1036,7 @@ const TeachingIntensiveAFC = ({
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1077,6 +1071,8 @@ const TeachingIntensiveAFC = ({
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
+
       <Formik
         initialValues={{
           ...intialvalues,
@@ -1183,8 +1179,7 @@ const TeachingIntensiveAFC = ({
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                {t("Answered")}: {item?.total} /{" "}
-                                {item.questions}
+                                {"Answered"}: {item?.total} / {item.questions}
                               </Typography>
                             )}
                           </Box>
