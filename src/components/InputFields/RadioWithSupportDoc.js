@@ -29,6 +29,7 @@ const RadioWithSupportDoc = ({
   labels,
   helpText,
   accept = ".pdf,.xls,.xlsx",
+  disabled = false,
 }) => {
   const { t } = useTranslation();
   const { setFieldValue } = useFormikContext();
@@ -86,6 +87,7 @@ const RadioWithSupportDoc = ({
                 {String.fromCharCode(97 + idx)}.
               </Typography>
               <Radio
+                disabled={disabled}
                 value={String(idx)}
                 checked={selected === String(idx)}
                 onChange={handleChange}
@@ -104,6 +106,7 @@ const RadioWithSupportDoc = ({
           </Box>
 
           <SupportingDocument
+            disabled={disabled}
             QuestionId={questionId}
             nameFile={`${name}[0].documents.fileId`}
             namepreviewUrl={`${name}[0].documents.previewUrl`}
