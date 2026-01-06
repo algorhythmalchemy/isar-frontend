@@ -288,38 +288,6 @@ const GovernanceAndAdministrationRSU = ({
                 />
               </Grid>
             </Grid>
-            {QuestionData?.["7.2"]?.review2?.reviewer2Decision == "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`7.questions[7.2]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["7.2"]?.review2?.reviewer2Message
-                  }
-                  groupId="b"
-                  sectionId="7"
-                  questionId="7.2"
-                />
-              )}
-
-            {QuestionData?.["7.2"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["7.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.2"]?.clarification?.heiResponse}
-                />
-              )}
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 7.2.2 Percentage of Autonomous colleges */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>

@@ -413,6 +413,13 @@ const CurriculumTEIU = ({
                   )}
                 >
                   <YesNoField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                        "rejected"
+                    }
                     name={form1Curriculum112.name}
                     value={form1Curriculum112.value}
                   />

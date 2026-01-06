@@ -335,6 +335,8 @@ const CurriculumCEU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 

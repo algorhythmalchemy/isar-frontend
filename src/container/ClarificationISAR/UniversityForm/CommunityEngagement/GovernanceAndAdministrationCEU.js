@@ -286,63 +286,52 @@ const GovernanceAndAdministrationCEU = ({
                   ]}
                 />
               </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 7.2.2 Percentage of Autonomous colleges */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
+              <Grid container direction="column" spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Box sx={{ display: "flex" }}>
+                    <Typography variant="h6">
+                      {
+                        "7.2.2 Percentage of Autonomous colleges out of the total number of Colleges"
+                      }
+                    </Typography>
+                  </Box>
+                  <Typography variant="body1" gutterBottom>
                     {
-                      "7.2.2 Percentage of Autonomous colleges out of the total number of Colleges"
+                      "7.2.2.1 Total number of autonomous colleges affiliated to the University"
                     }
                   </Typography>
-                </Box>
-                <Typography variant="body1" gutterBottom>
-                  {
-                    "7.2.2.1 Total number of autonomous colleges affiliated to the University"
-                  }
-                </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
-                        "rejected"
+                  <FormControl component="fieldset">
+                    <InputTextField
+                      disabled={
+                        disabled ||
+                        QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
+                      name={form7Field3.name}
+                      value={form7Field3.value}
+                      label={"Please Enter Number"}
+                    />
+                  </FormControl>
+                </Grid>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body1" gutterBottom>
+                    {
+                      "7.2.2.2 Total number of colleges affiliated to the University"
                     }
-                    name={form7Field3.name}
-                    value={form7Field3.value}
-                    label={"Please Enter Number"}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  {
-                    "7.2.2.2 Total number of colleges affiliated to the University"
-                  }
-                </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
-                    name={form7Field4.name}
-                    value={form7Field4.value}
-                    label={"Please Enter Number"}
-                  />
-                </FormControl>
+                  </Typography>
+                  <FormControl component="fieldset">
+                    <InputTextField
+                      disabled={
+                        disabled ||
+                        QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
+                      name={form7Field4.name}
+                      value={form7Field4.value}
+                      label={"Please Enter Number"}
+                    />
+                  </FormControl>
+                </Grid>
               </Grid>
             </Grid>
             {QuestionData?.["7.2"]?.review2?.reviewer2Decision == "rejected" &&
