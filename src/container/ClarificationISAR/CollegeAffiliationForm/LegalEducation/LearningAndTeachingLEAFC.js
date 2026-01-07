@@ -20,6 +20,7 @@ import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { useAuth } from "@/context/AuthContext";
 
 const LearningAndTeachingLEAFC = ({
   setCountValue,
@@ -29,6 +30,7 @@ const LearningAndTeachingLEAFC = ({
   Ref,
   FieldId,
 }) => {
+  const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { values, setFieldValue } = useFormikContext();
   const [loading, setLoading] = useState(false);

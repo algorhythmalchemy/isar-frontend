@@ -45,7 +45,6 @@ const CurriculumCEU = ({
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const [loading, setLoading] = useState(false);
-
   const { values, setFieldValue } = useFormikContext();
 
   const [form1Curriculum1, errorForm1Curriculum1] =
@@ -53,19 +52,16 @@ const CurriculumCEU = ({
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
-
   const [form1Curriculum112, errorForm1Curriculum112] =
     useField("form1Curriculum112");
   const [form1Curriculum112Doc, errorForm1Curriculum112Doc] = useField(
     "form1Curriculum112Doc"
   );
-
   const [form1Curriculum113, errorForm1Curriculum113] =
     useField("form1Curriculum113");
   const [form1Curriculum113Doc, errorForm1Curriculum113Doc] = useField(
     "form1Curriculum113Doc"
   );
-
   const [form1Curriculum2, errorForm1Curriculum2] =
     useField("form1Curriculum2");
   const [form1Curriculum3, errorForm1Curriculum3] =
@@ -85,11 +81,9 @@ const CurriculumCEU = ({
     useField("form1Curriculum47");
   const [form1Curriculum45, errorForm1Curriculum45] =
     useField("form1Curriculum45");
-
   const [form1Curriculum4Doc, errorForm1Curriculum4Doc] = useField(
     "form1Curriculum4Doc"
   );
-
   const [form1Curriculum5, errorForm1Curriculum5] =
     useField("form1Curriculum5");
   const [form1Curriculum6, errorForm1Curriculum6] =
@@ -102,7 +96,6 @@ const CurriculumCEU = ({
   const [form1Curriculum7Doc, errorForm1Curriculum7Doc] = useField(
     "form1Curriculum7Doc"
   );
-
   const [form1Curriculum8, errorForm1Curriculum8] =
     useField("form1Curriculum8");
   const [form1Curriculum81, errorForm1Curriculum81] =

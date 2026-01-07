@@ -15,7 +15,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
-import { section1, section2, section3 } from "./dataRRLAFC";
+import { section1, section2, section3 } from "./dataAFC";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
 import NaaCLoader from "@/components/NaaCLoader";

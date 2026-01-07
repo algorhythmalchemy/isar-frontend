@@ -8,10 +8,12 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { useField, useFormikContext } from "formik";
+
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
@@ -28,10 +30,12 @@ function ExtendedProfileRRLAFC({
   Ref,
   FieldId,
 }) {
-  const [loading, setLoading] = useState(false);
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
   const { values, setFieldValue } = useFormikContext();
+  const [loading, setLoading] = useState(false);
+
   const [form0Field1, errorForm0Field1] = useField("form0Field1");
   const [form0Field2, errorForm0Field2] = useField("form0Field2");
   const [form0Field3, errorForm0Field3] = useField("form0Field3");
@@ -53,6 +57,7 @@ function ExtendedProfileRRLAFC({
     getExtendedProfile(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         if (res) {
+          setCountValue(3);
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,

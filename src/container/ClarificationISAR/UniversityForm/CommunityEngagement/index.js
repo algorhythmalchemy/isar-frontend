@@ -86,6 +86,7 @@ export default function CommunityEngagementU({
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
     const payload = {
       status: "r2-marking-pending",
     };
@@ -112,6 +113,8 @@ export default function CommunityEngagementU({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -260,6 +263,8 @@ export default function CommunityEngagementU({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -270,16 +275,21 @@ export default function CommunityEngagementU({
         setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 

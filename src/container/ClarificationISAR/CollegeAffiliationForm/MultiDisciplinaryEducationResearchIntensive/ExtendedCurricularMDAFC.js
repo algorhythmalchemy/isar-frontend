@@ -475,7 +475,7 @@ const ExtendedCurricularMDAFC = ({
                   <InputTextField
                     name={form6Field4.name}
                     value={form6Field4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
@@ -495,7 +495,7 @@ const ExtendedCurricularMDAFC = ({
                   <InputTextField
                     name={form6Field5.name}
                     value={form6Field5.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["6.4"]?.review2?.reviewer2Decision !=

@@ -15,10 +15,8 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-
 import { section1, section2, section3, section4 } from "./dataCEU";
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
-import routes from "@/utils/routes";
 import NaaCLoader from "@/components/NaaCLoader";
 
 function ExtendedProfileCEU({

@@ -43,11 +43,9 @@ const FinancialResourcesCEU = ({
 
   const { values, setFieldValue } = useFormikContext();
 
-  // const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
   const [form4Financial12, errorForm4Financial12] =
     useField("form4Financial12");
-  // const [form4Financial13, errorForm4Financial13] =
-  //   useField("form4Financial13");
+
   const [form4Financial14, errorForm4Financial14] =
     useField("form4Financial14");
   const [form4Financial12Doc, errorForm4Financial12Doc] = useField(
@@ -57,11 +55,9 @@ const FinancialResourcesCEU = ({
     "form4Financial14Doc"
   );
 
-  // const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial22, errorForm4Financial22] =
     useField("form4Financial22");
-  // const [form4Financial23, errorForm4Financial23] =
-  //   useField("form4Financial23");
+
   const [form4Financial24, errorForm4Financial24] =
     useField("form4Financial24");
   const [form4Financial25, errorForm4Financial25] =
@@ -285,19 +281,6 @@ const FinancialResourcesCEU = ({
                     "4.1.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, Community services etc. (INR in lakhs)"
                   }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>

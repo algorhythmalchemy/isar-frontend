@@ -80,6 +80,7 @@ const TeachingIntensiveAFC = ({
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const dispatch = useDispatch();
 
   const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
 
@@ -348,15 +349,6 @@ const TeachingIntensiveAFC = ({
       );
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setCollegeTEIAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
     } catch (err) {
       notify({

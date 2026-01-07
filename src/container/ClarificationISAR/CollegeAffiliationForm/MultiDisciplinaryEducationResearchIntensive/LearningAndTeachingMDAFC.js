@@ -30,6 +30,7 @@ const LearningAndTeachingMDAFC = ({
   Ref,
   FieldId,
 }) => {
+  const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
@@ -176,12 +177,10 @@ const LearningAndTeachingMDAFC = ({
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    // t("Collaborative and Cooperative Learning"),
                     "Case-Based and Scenario-Based Learning",
                     "Flipped Classroom with multidisciplinary  Content",
                     "Problem-based Learning",
                     "Individual learning/self-study",
-                    // t("Technology-based learning"),
                     "Peer teaching",
                     "Any other, please specify",
                   ]}
@@ -261,8 +260,6 @@ const LearningAndTeachingMDAFC = ({
                     "Submission of Assignments",
                     "Assessment of outcomes",
                     "None of the above",
-
-                    // t("Blended learning support"),
                   ]}
                 />
               </Grid>
@@ -488,7 +485,6 @@ const LearningAndTeachingMDAFC = ({
                   options={[
                     "Remedial Teaching",
                     "Bridge Courses",
-                    // t("Advanced Courses"),
                     "Language Proficiency Courses",
                     "Teaching and writing examinations in Bharatiya Bhashas",
                     "Providing textbooks in Bharatiya Bhashas",

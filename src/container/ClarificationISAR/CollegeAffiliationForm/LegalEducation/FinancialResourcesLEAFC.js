@@ -20,7 +20,14 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const FinancialResourcesLEAFC = ({ setCountValue }) => {
+const FinancialResourcesLEAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+  FieldId,
+}) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 

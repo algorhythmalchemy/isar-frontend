@@ -8,11 +8,8 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -106,12 +103,6 @@ const ExtendedCurricularCEU = ({
       );
       if (res) {
         setCountValue(6);
-
-        // setFieldValue(
-        //   "form6Field7",
-        //   res?.sportsParticipation?.percentageOfStudentParticipated
-        // );
-
         setFieldValue(
           "form6Field1",
           res?.domainRelatedEngagements?.supportingDocuments === null

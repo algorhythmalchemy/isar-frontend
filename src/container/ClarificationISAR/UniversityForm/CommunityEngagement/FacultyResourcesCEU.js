@@ -107,16 +107,6 @@ const FacultyResourcesCEU = ({
       );
       if (res) {
         setCountValue(3);
-
-        // Faculty-Student Ratio
-        // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-
-        // 2.2.1 Percentage of teachers with doctoral degrees
-        // setFieldValue(
-        //   "form2Faculty2",
-        //   res?.facultyQualityDoctoralDto
-        //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty3",
           res?.facultyQualityDoctoralDto
@@ -128,12 +118,6 @@ const FacultyResourcesCEU = ({
             { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
           ]
         );
-
-        // 2.2.2 Average Experience
-        // setFieldValue(
-        //   "form2Faculty5",
-        //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-        // );
         setFieldValue(
           "form2Faculty6",
           res?.facultyQualityExperienceDto
@@ -158,12 +142,6 @@ const FacultyResourcesCEU = ({
           ]
         );
 
-        // 2.3.1 Teachers in development programs
-        // setFieldValue(
-        //   "form2Faculty8",
-        //   res?.facultyDevelopmentDto
-        //     ?.teachersInDevelopmentProgramsPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty9",
           res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
@@ -175,12 +153,6 @@ const FacultyResourcesCEU = ({
           ]
         );
 
-        // 2.3.2 Faculty Sponsored for Training
-        // setFieldValue(
-        //   "form2Faculty11",
-        //   res?.facultyDevelopmentTrainingDto
-        //     ?.facultySponsoredForTrainingPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty12",
           res?.facultyDevelopmentTrainingDto
@@ -284,11 +256,6 @@ const FacultyResourcesCEU = ({
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography sx={{ mb: 1 }}>
-                  {
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
-                  }
-                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
                   {
                     "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
@@ -403,9 +370,6 @@ const FacultyResourcesCEU = ({
                 ))}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography sx={{ mb: 1 }}>
-                  {"2.2.2 Average Experience"}
-                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
                   {
                     "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"

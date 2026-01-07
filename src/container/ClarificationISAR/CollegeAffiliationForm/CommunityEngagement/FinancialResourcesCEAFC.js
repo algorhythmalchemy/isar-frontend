@@ -31,7 +31,6 @@ const FinancialResourcesCEAFC = ({
 }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
   const [loading, setLoading] = useState(false);

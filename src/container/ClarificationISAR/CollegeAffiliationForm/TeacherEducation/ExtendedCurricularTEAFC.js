@@ -446,6 +446,11 @@ const ExtendedCurricularTEAFC = ({
                 </Typography>
 
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[

@@ -28,6 +28,8 @@ const LearningAndTeachingRRLAFC = ({
   Ref,
   FieldId,
 }) => {
+  const { userInfo } = useAuth();
+
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();

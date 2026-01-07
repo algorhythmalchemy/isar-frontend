@@ -163,6 +163,7 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
           form: InfrastructureHSAFC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
+          questionData: data?.["a"]?.["3"]?.questions,
         },
         {
           id: 4,
