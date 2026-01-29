@@ -15,6 +15,8 @@ const routes = {
   CLARIFICATION: "/clarification",
   IRBADASHBOARD: "/irba",
   IRBATABLE: "/irbatable",
+  SCOREMANAGEMENT: "/isar/scoremanagement",
+  VARIANTMANAGEMENT: "/isar/variantmanagement",
 
   ISAR: "/isar",
 

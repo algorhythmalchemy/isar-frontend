@@ -94,6 +94,16 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
+  [routes?.SCOREMANAGEMENT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.COORDINATOR],
+  },
+  [routes?.VARIANTMANAGEMENT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.COORDINATOR],
+  },
 
   // Manage Asssigned Institutes (CO-ORDINATOR)
   [routes?.IRBATABLE]: {
