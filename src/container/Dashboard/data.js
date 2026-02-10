@@ -74,11 +74,11 @@ export const sidebarItems = [
         path: routes?.MANAGEUSER,
         roles: [ROLES?.ADMIN],
       },
-      {
-        text: "Questions Mapping",
-        path: routes?.SETTINGQUESTIONS,
-        roles: [ROLES?.ADMIN],
-      },
+      // {
+      //   text: "Questions Mapping",
+      //   path: routes?.SETTINGQUESTIONS,
+      //   roles: [ROLES?.ADMIN],
+      // },
       {
         text: "Assessor Registered",
         path: routes?.ASSESSOR,
