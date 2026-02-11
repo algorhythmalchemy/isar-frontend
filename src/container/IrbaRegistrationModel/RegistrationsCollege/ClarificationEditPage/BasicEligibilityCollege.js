@@ -35,7 +35,7 @@ import {
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { MEDIA_VIEW_URL } from "@/lib/apiConstant";
+import { MEDIA_VIEW_URL, BASE_URL } from "@/lib/apiConstant";
 import InputLabel from "@mui/material/InputLabel";
 import Select from "@mui/material/Select";
 import FormHelperText from "@mui/material/FormHelperText";
@@ -96,7 +96,7 @@ export default function BasicEligibilityCollege({
   const requiredFields = ["doeotuDate", "doeotu", "bostugrad"];
   const { showSnackbar } = useSnackbarContext();
   const [fieldEstablishmentInfoDate, setFieldEstablishmentInfoDate] = useState(
-    {}
+    {},
   );
   const [fieldEstablishmentInfoDocument, setFieldEstablishmentInfoDocument] =
     useState({});
@@ -197,7 +197,7 @@ export default function BasicEligibilityCollege({
                 const selectedYear = parseInt(value, 10);
                 const minAllowedYear = dayjs(doeotuDate, "MM-YYYY").year() + 2;
                 return selectedYear >= minAllowedYear;
-              }
+              },
             )
             .test(
               t("is-greater-than-year2"),
@@ -206,7 +206,7 @@ export default function BasicEligibilityCollege({
                 const { startYear2 } = this.parent;
                 if (!value || !startYear2) return true;
                 return parseInt(value, 10) > parseInt(startYear2, 10);
-              }
+              },
             ),
         otherwise: (schema) => schema.nullable(),
       }),
@@ -227,7 +227,7 @@ export default function BasicEligibilityCollege({
                 const selectedYear = parseInt(value, 10);
                 const minAllowedYear = dayjs(doeotuDate, "MM-YYYY").year() + 2;
                 return selectedYear >= minAllowedYear;
-              }
+              },
             )
             .test(
               t("is-not-same-as-year1"),
@@ -236,7 +236,7 @@ export default function BasicEligibilityCollege({
                 const { startYear1 } = this.parent;
                 if (!value || !startYear1) return true;
                 return value !== startYear1;
-              }
+              },
             ),
         otherwise: (schema) => schema.nullable(),
       }),
@@ -325,7 +325,7 @@ export default function BasicEligibilityCollege({
         clarificationId,
         payload,
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
-        institutionId
+        institutionId,
       );
       onUpdate();
       setUIsUpadte("basic deatils");
@@ -399,43 +399,43 @@ export default function BasicEligibilityCollege({
   useEffect(() => {
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
       setFieldEstablishmentInfoDate(
-        requireToUpadte?.establishmentInfo?.establishmentDate
+        requireToUpadte?.establishmentInfo?.establishmentDate,
       );
 
       setFieldValue(
         "doeotuDateClarificationResponse",
         requireToUpadte?.establishmentInfo?.establishmentDate
-          ?.clarificationResponse
+          ?.clarificationResponse,
       );
 
       setFieldEstablishmentInfoDocument(
-        requireToUpadte?.establishmentInfo?.establishmentDocument
+        requireToUpadte?.establishmentInfo?.establishmentDocument,
       );
 
       setFieldValue(
         "doeotuClarificationResponse",
         requireToUpadte?.establishmentInfo?.establishmentDocument
-          ?.clarificationResponse
+          ?.clarificationResponse,
       );
 
       setFieldEstablishmentInfoYear1(
-        requireToUpadte?.graduationRecord?.latestGraduationYear
+        requireToUpadte?.graduationRecord?.latestGraduationYear,
       );
 
       setFieldValue(
         "startYear1ClarificationResponse",
         requireToUpadte?.graduationRecord?.latestGraduationYear
-          ?.clarificationResponse
+          ?.clarificationResponse,
       );
 
       setfieldEstablishmentInfoYear2(
-        requireToUpadte?.graduationRecord?.secondLatestGraduationYear
+        requireToUpadte?.graduationRecord?.secondLatestGraduationYear,
       );
 
       setFieldValue(
         "startYear2ClarificationResponse",
         requireToUpadte?.graduationRecord?.secondLatestGraduationYear
-          ?.clarificationResponse
+          ?.clarificationResponse,
       );
     }
   }, [requireToUpadte]);
@@ -448,7 +448,7 @@ export default function BasicEligibilityCollege({
   let answered = requiredFields.reduce(
     (count, field) =>
       count + (values[field] !== null && values[field] !== "" ? 1 : 0),
-    0
+    0,
   );
   const initialDate = values?.doeotuDate ? new Date(values.doeotuDate) : null;
   const minStartYear1 = values?.doeotuDate
@@ -461,7 +461,7 @@ export default function BasicEligibilityCollege({
 
   const downloadPDF = () => {
     const link = document.createElement("a");
-    link.href = `https://naacweb-dcstaging.hyderabad.cdac.in/College-Affidavit.doc`; // Replace with your actual PDF URL
+    link.href = BASE_URL + `/downloads/College-Affidavit.doc`; // Replace with your actual PDF URL
     link.download = "College-Affidavit.doc"; // Rename the downloaded file (optional)
     link.target = "_blank";
     document.body.appendChild(link);
@@ -471,7 +471,7 @@ export default function BasicEligibilityCollege({
 
   const showMobileConflictPopup = () => {
     setPopupTitle(
-      "Whether the College has record of atleast two batches of students graduated?"
+      "Whether the College has record of atleast two batches of students graduated?",
     );
     setPopupMessage(t("You are not eligible for submission."));
     setOpenPopup(true);
@@ -524,7 +524,7 @@ export default function BasicEligibilityCollege({
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
-        MEDIA_VIEW_URL + response?.data?.previewUrl
+        MEDIA_VIEW_URL + response?.data?.previewUrl,
       );
     }
     return;
@@ -560,7 +560,7 @@ export default function BasicEligibilityCollege({
           (error?.response?.status === 401
             ? t("Unauthorized. Please log in again.")
             : error?.message || t("File upload failed.")),
-        "error"
+        "error",
       );
 
       return {
@@ -597,7 +597,7 @@ export default function BasicEligibilityCollege({
               <Typography variant="h6">
                 1.1{" "}
                 {t(
-                  "Institutions are required to submit an Affidavit related to submission of valid data for IRBA and ISAR You are required to submit the signed copy of the Affidavit at the end of the IRBA submission Please read the Affidavit before proceeding further"
+                  "Institutions are required to submit an Affidavit related to submission of valid data for IRBA and ISAR You are required to submit the signed copy of the Affidavit at the end of the IRBA submission Please read the Affidavit before proceeding further",
                 )}
               </Typography>
             </Grid>
@@ -671,7 +671,7 @@ export default function BasicEligibilityCollege({
                         ? formik.errors.doeotuDate
                         : " ",
                     error: Boolean(
-                      formik.touched.doeotuDate && formik.errors.doeotuDate
+                      formik.touched.doeotuDate && formik.errors.doeotuDate,
                     ),
                     size: "small",
                     style: textField,
@@ -706,7 +706,7 @@ export default function BasicEligibilityCollege({
                       onChange={(e) => {
                         formik.setFieldValue(
                           "doeotuDateClarificationResponse",
-                          e.target.value
+                          e.target.value,
                         );
                       }}
                       onBlur={handleBlur}
@@ -801,7 +801,7 @@ export default function BasicEligibilityCollege({
                       onChange={(e) => {
                         formik.setFieldValue(
                           "doeotuClarificationResponse",
-                          e.target.value
+                          e.target.value,
                         );
                       }}
                       error={
@@ -829,7 +829,7 @@ export default function BasicEligibilityCollege({
                 <Typography id="demo-bostugrad" variant="h6">
                   1.3
                   {t(
-                    "Whether_the_College_has_record_of_atleast_two_batches_of_students_graduated"
+                    "Whether_the_College_has_record_of_atleast_two_batches_of_students_graduated",
                   )}
                   {requireSpan()}
                 </Typography>
@@ -931,7 +931,7 @@ export default function BasicEligibilityCollege({
                           onChange={(e) => {
                             formik.setFieldValue(
                               "startYear1ClarificationResponse",
-                              e.target.value
+                              e.target.value,
                             );
                           }}
                           error={
@@ -1026,7 +1026,7 @@ export default function BasicEligibilityCollege({
                           onChange={(e) => {
                             formik.setFieldValue(
                               "startYear2ClarificationResponse",
-                              e.target.value
+                              e.target.value,
                             );
                           }}
                           error={
