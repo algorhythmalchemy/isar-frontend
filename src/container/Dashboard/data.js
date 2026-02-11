@@ -16,8 +16,8 @@ export const sidebarItems = [
       { text: "irba_preview", path: routes?.MAINCONTENT },
       { text: "View Clarifications", path: routes?.CLARIFICATION },
       { text: "irba_report", path: routes?.IRBAREPORT },
-      { text: "score_management", path: routes?.SCOREMANAGEMENT },
-      { text: "variant_management", path: routes?.VARIANTMANAGEMENT },
+      // { text: "score_management", path: routes?.SCOREMANAGEMENT },
+      // { text: "variant_management", path: routes?.VARIANTMANAGEMENT },
     ],
   },
   {
