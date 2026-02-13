@@ -29,7 +29,7 @@ import { getAuthToken } from "@/utils/authTokenManager";
 export const axiosInstance = (
   baseURL,
   token,
-  contentType = "application/json;charset=utf-8"
+  contentType = "application/json;charset=utf-8",
 ) => {
   const instance = axios.create({
     baseURL,
@@ -50,7 +50,7 @@ export const axiosInstance = (
 
   instance.interceptors.response.use(
     (response) => response,
-    (error) => Promise.reject(error)
+    (error) => Promise.reject(error),
   );
 
   return instance;
@@ -179,7 +179,7 @@ export const UploadFile = async (payload) => {
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -217,7 +217,7 @@ export const PreviewFile = async (mediaId) => {
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).get(path, {
     responseType: "blob", // ← This is key!
   });
@@ -292,7 +292,7 @@ export const UpdateNewFile = async (payload) => {
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -309,7 +309,7 @@ export const clarificationStep1 = async (
   payload,
   clarificationId,
   institutionId,
-  role = "coordinator"
+  role = "coordinator",
 ) => {
   const token = getAuthToken();
   const path = `clarification/common/update-step-1?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -321,7 +321,7 @@ export const clarificationStep4 = async (
   payload,
   clarificationId,
   institutionId,
-  role = "coordinator"
+  role = "coordinator",
 ) => {
   const token = getAuthToken();
   const path = `clarification/common/update-step-4?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -333,7 +333,7 @@ export const clarificationStep2College = async (
   payload,
   clarificationId,
   institutionId,
-  role = "coordinator"
+  role = "coordinator",
 ) => {
   const token = getAuthToken();
   const path = `clarification/college/update-step-2?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -345,7 +345,7 @@ export const clarificationStep3College = async (
   payload,
   clarificationId,
   institutionId,
-  role = "coordinator"
+  role = "coordinator",
 ) => {
   const token = getAuthToken();
   const path = `clarification/college/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -357,7 +357,7 @@ export const clarificationStep2University = async (
   payload,
   clarificationId,
   institutionId,
-  role = "coordinator"
+  role = "coordinator",
 ) => {
   const token = getAuthToken();
   const path = `clarification/university/update-step-2?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -369,7 +369,7 @@ export const clarificationStep3University = async (
   payload,
   clarificationId,
   institutionId,
-  role = "coordinator"
+  role = "coordinator",
 ) => {
   const token = getAuthToken();
   const path = `clarification/university/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -379,7 +379,7 @@ export const clarificationStep3University = async (
 
 export const getClarificationStepAll = async (
   clarificationId,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `clarification/common/get-all-steps?clarificationId=${clarificationId}&institutionId=${institutionId}`;
@@ -404,7 +404,7 @@ export const getAllClarification = async (tempId) => {
 export const statusClarification = async (
   clarificationId,
   institutionId,
-  status
+  status,
 ) => {
   const token = getAuthToken();
   const path = `clarification/common/update-clarification-status?clarificationId=${clarificationId}&institutionId=${institutionId}&status=${status}`;
@@ -434,7 +434,7 @@ export const getClarificationStep4 = async (clarificationId, institutionId) => {
 };
 export const getClarificationStep2College = async (
   clarificationId,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `clarification/common/get-step-2?clarificationId=${clarificationId}&institutionType=College&institutionId=${institutionId}`;
@@ -443,7 +443,7 @@ export const getClarificationStep2College = async (
 };
 export const getClarificationStep2University = async (
   clarificationId,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `clarification/common/get-step-2?clarificationId=${clarificationId}&institutionType=University&institutionId=${institutionId}`;
@@ -452,7 +452,7 @@ export const getClarificationStep2University = async (
 };
 export const getClarificationStep3College = async (
   clarificationId,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `clarification/common/get-step-3?clarificationId=${clarificationId}&institutionType=College&institutionId=${institutionId}`;
@@ -461,7 +461,7 @@ export const getClarificationStep3College = async (
 };
 export const getClarificationStep3University = async (
   clarificationId,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `clarification/common/get-step-3?clarificationId=${clarificationId}&institutionType=University&institutionId=${institutionId}`;
@@ -797,7 +797,7 @@ export const getDashboardStatistics = async () => {
           "Content-Type": "text/plain",
           Authorization: `Bearer ${token}`,
         },
-      }
+      },
     );
 
     if (res.data.errors) {
@@ -917,7 +917,7 @@ export const getReviewerPerformance = async (reviewerId) => {
   } catch (error) {
     console.error(
       `Error fetching reviewer performance for ID ${reviewerId}:`,
-      error
+      error,
     );
     throw error;
   }
@@ -1037,7 +1037,7 @@ export const PreviewFilePdf = async (mediaId) => {
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).get(path, {
     responseType: "blob",
   });
@@ -1051,7 +1051,7 @@ export const DownloadMedia = async (mediaId) => {
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).get(path, {
     responseType: "blob",
   });
@@ -1252,7 +1252,7 @@ export const submitStep2UniversityStatus = async (
   clarificationId,
   payload,
   role,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `/clarification/university/update-step-2?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -1264,7 +1264,7 @@ export const submitStep3UniversityStatus = async (
   clarificationId,
   payload,
   role,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `/clarification/university/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -1276,7 +1276,7 @@ export const submitStep4Status = async (
   clarificationId,
   payload,
   role,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `/clarification/common/update-step-4?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -1288,7 +1288,7 @@ export const submitStep2CollegeStatus = async (
   clarificationId,
   payload,
   role,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `/clarification/college/update-step-2?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -1300,7 +1300,7 @@ export const submitStep3CollegeStatus = async (
   clarificationId,
   payload,
   role,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `/clarification/college/update-step-3?clarificationId=${clarificationId}&role=${role}&institutionId=${institutionId}`;
@@ -1311,7 +1311,7 @@ export const submitStep3CollegeStatus = async (
 export const versionDataIRBAClarification = async (
   dataQuery,
   clarificationQuery,
-  institutionId
+  institutionId,
 ) => {
   const token = getAuthToken();
   const path = `versioning/get-version-data/v2?institutionId=${institutionId}&dataQuery=${dataQuery}&clarificationQuery=${clarificationQuery}`;
@@ -1404,7 +1404,7 @@ export const UploadImges = async (payload) => {
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -1428,7 +1428,7 @@ export const UpadateIsarHeiResponse = async (
   groupId,
   sectionId,
   questionId,
-  payload
+  payload,
 ) => {
   const token = getAuthToken();
   const path = `/clarification/v4.1.7/update-question/hei/v1?institutionId=${institutionId}&groupId=${groupId}&sectionId=${sectionId}&questionId=${questionId}`;
@@ -1605,7 +1605,7 @@ export const UpdateNewAssessorDetails = async (payload) => {
   const res = await axiosInstance(
     BASE_URL_ASSESSOR,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -1730,7 +1730,7 @@ export const submitHeiMeetingDates = async (payload) => {
 export const extendDateForClarification = async (
   payload,
   institutionId,
-  extensionId
+  extensionId,
 ) => {
   const token = getAuthToken();
   const path = `due-date/req3/db2.0.0/take-action/v1?institutionId=${institutionId}&extensionId=${extensionId}`;
@@ -1741,7 +1741,7 @@ export const extendDateForClarification = async (
 export const requestextendDateForClarification = async (
   institutionId,
   clarificationId,
-  payload
+  payload,
 ) => {
   const token = getAuthToken();
   const path = `due-date/req3/db2.0.0/extend/v1?institutionId=${institutionId}&clarificationId=${clarificationId}`;
@@ -1751,7 +1751,7 @@ export const requestextendDateForClarification = async (
 
 export const getListOfAllExtensions = async (
   institutionId,
-  clarificationId
+  clarificationId,
 ) => {
   const token = getAuthToken();
   const path = `due-date/req3/db2.0.0/get-list-of-all-extensions/v1?institutionId=${institutionId}&clarificationId=${clarificationId}`;
@@ -1787,7 +1787,7 @@ export const previewFileById = async (mediaId) => {
   const res = await axiosInstance(
     BASE_URL,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).get(path, {
     responseType: "blob",
   });
@@ -1801,7 +1801,7 @@ export const downloadPreviewFileById = async (mediaId) => {
   const res = await axiosInstance(
     BASE_URL,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).get(path, {
     responseType: "blob",
   });
@@ -1838,7 +1838,7 @@ export const UpdateNewCommitteeDetails = async (payload) => {
   const res = await axiosInstance(
     BASE_URL_COMMITTEE,
     token,
-    CONTENT_TYPE_MULTIPART_FORM_DATA
+    CONTENT_TYPE_MULTIPART_FORM_DATA,
   ).post(path, payload);
   return res && res.data ? res.data : null;
 };
@@ -1848,7 +1848,7 @@ export const updateCommitteeDetails = async (payload) => {
   const path = `/user/registered-detail/update`;
   const res = await axiosInstance(BASE_URL_COMMITTEE, token).post(
     path,
-    payload
+    payload,
   );
   return res?.data ?? null;
 };
@@ -1927,6 +1927,28 @@ export const getSupportDataStatus = async (pageno, size, status) => {
   const token = getAuthToken();
   // Ensure status is passed correctly in the URL
   const path = `auth/isar/university/getHelpRequests?pageno=${pageno}&size=${size}&status=${status}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+//Mentor support
+export const getApprovedMentorList = async (instituteId, pageno, size) => {
+  const token = getAuthToken();
+  const path = `mentor/approved/get-all/institute/${instituteId}?pageNo=${pageno}&size=${size}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getMentorDetails = async (id) => {
+  const token = getAuthToken();
+  const path = `mentor/profile-details/${id}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const requestMentorShip = async (mentorId, instituteId) => {
+  const token = getAuthToken();
+  const path = `/mentor/uuid/${mentorId}/institute/request/${instituteId}`;
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };

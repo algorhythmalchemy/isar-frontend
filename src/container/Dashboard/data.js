@@ -191,6 +191,17 @@ export const sidebarItems = [
     ],
   },
   {
+    text: "Mentor Support",
+    type: "accordion",
+    roles: [ROLES?.HEI],
+    children: [
+      {
+        text: "mentor_support",
+        path: routes?.MENTOR_SUPPORT,
+      },
+    ],
+  },
+  {
     text: "reports",
     type: "accordion",
     roles: [ROLES?.ADMIN, ROLES?.FINANCE],

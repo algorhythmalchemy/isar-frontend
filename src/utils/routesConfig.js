@@ -343,6 +343,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
+  [routes?.MENTOR_SUPPORT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
   [routes?.ISAR_STUDENT_DETAILS]: {
     guestOnly: false,
     protected: true,

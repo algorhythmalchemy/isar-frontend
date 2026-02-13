@@ -59,6 +59,8 @@ const routes = {
   ISAR_PREVIEW: "/isar/isar-preview",
   ISAR_MANAGE_MEETINGS: "/isar/manage-meetings",
   ISAR_REPORTS: "/isar/reports",
+  //MENTOR
+  MENTOR_SUPPORT: "/mentor_support",
 
   // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",
