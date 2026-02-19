@@ -112,39 +112,40 @@ export default function AcademicInformation({
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
       setFieldValue(
         "parentMinistryJurisdiction",
-        requireToUpadte?.parentMinistryJurisdiction || {}
+        requireToUpadte?.parentMinistryJurisdiction || {},
       );
       setFieldValue(
         "ugcRecognitionDetails",
-        requireToUpadte?.ugcRecognitionDetails
+        requireToUpadte?.ugcRecognitionDetails,
       );
       setFieldValue(
         "sraCompliance.recognizedPrograms",
-        requireToUpadte?.sraCompliance?.recognizedPrograms || []
+        requireToUpadte?.sraCompliance?.recognizedPrograms || [],
       );
 
       setFieldValue(
         "sraCompliance.isOffersRecognizedPrograms",
-        requireToUpadte?.sraCompliance?.isOffersRecognizedPrograms || {}
+        requireToUpadte?.sraCompliance?.isOffersRecognizedPrograms || {},
       );
 
       setFieldValue(
         `totalProgramsByLevel`,
-        requireToUpadte?.academicProgramDetails?.totalProgramsByLevel || []
+        requireToUpadte?.academicProgramDetails?.totalProgramsByLevel || [],
       );
       setFieldValue(
         `programDisciplinesByLevel`,
-        requireToUpadte?.academicProgramDetails?.programDisciplinesByLevel || {}
+        requireToUpadte?.academicProgramDetails?.programDisciplinesByLevel ||
+          {},
       );
 
       setFieldValue(
         "recognizedRegionalUnitsList",
-        requireToUpadte?.recognizedRegionalUnits?.recognizedRegionalUnitsList
+        requireToUpadte?.recognizedRegionalUnits?.recognizedRegionalUnitsList,
       );
 
       setFieldValue(
         "isRecognized",
-        requireToUpadte?.recognizedRegionalUnits?.isRecognized
+        requireToUpadte?.recognizedRegionalUnits?.isRecognized,
       );
     }
   }, [requireToUpadte]);
@@ -154,7 +155,7 @@ export default function AcademicInformation({
     if (value && value?.isClarificationRequired) {
       return Yup.object({
         isClarificationRequired: Yup.boolean().required(
-          t("Must specify if Clarification is required")
+          t("Must specify if Clarification is required"),
         ),
         clarificationResponse: Yup.string()
           .min(5, t("Clarification response must be at least 5 characters"))
@@ -166,7 +167,7 @@ export default function AcademicInformation({
     // otherwise clarificationResponse is optional
     return Yup.object({
       isClarificationRequired: Yup.boolean().required(
-        t("Must specify if Clarification is required")
+        t("Must specify if Clarification is required"),
       ),
       clarificationResponse: Yup.string().notRequired(),
     });
@@ -186,7 +187,7 @@ export default function AcademicInformation({
           departmentName: ClarificationSchema,
           specializationName: ClarificationSchema,
           sraRecognitionStatus: ClarificationSchema,
-        })
+        }),
       );
       return acc;
     }, {});
@@ -210,11 +211,13 @@ export default function AcademicInformation({
       .max(200, t("Maximum 200 characters allowed"))
       .matches(
         /^[A-Za-z.\-()/,'& ]+$/,
-        t("Only alphabets and the characters . - ( ) / , ' & space are allowed")
+        t(
+          "Only alphabets and the characters . - ( ) / , ' & space are allowed",
+        ),
       ),
 
     uploadUGCFileId: Yup.string().required(
-      t("File is required and must be a PDF")
+      t("File is required and must be a PDF"),
     ),
     country: Yup.string().required(t("Country is required")),
 
@@ -229,8 +232,8 @@ export default function AcademicInformation({
           .matches(
             /^[A-Za-z.\-()/,'& ]+$/,
             t(
-              "Only alphabets and the characters . - ( ) / , ' & space are allowed"
-            )
+              "Only alphabets and the characters . - ( ) / , ' & space are allowed",
+            ),
           ),
     }),
     // .test('state-condition', 'Invalid or missing state', function (value) {
@@ -289,7 +292,7 @@ export default function AcademicInformation({
     // 3.3 Recognition Details
     // === Section 2(f) ===
     section2f: Yup.string().required(
-      t("Please select an option for Section 2(f) of the UGC Act")
+      t("Please select an option for Section 2(f) of the UGC Act"),
     ),
 
     section2fFileId: Yup.string()
@@ -311,14 +314,14 @@ export default function AcademicInformation({
             .test(
               t("is-one-month-after"),
               t(
-                "Section 2(f) date must be at least 1 month after Date of Establishment"
+                "Section 2(f) date must be at least 1 month after Date of Establishment",
               ),
               function (value) {
                 const { doeotuDate } = this.options.context;
                 if (!doeotuDate || !value) return true;
 
                 const establishment = dayjs(doeotuDate, "MM-YYYY").startOf(
-                  "month"
+                  "month",
                 );
                 const selected = dayjs(value);
 
@@ -326,16 +329,16 @@ export default function AcademicInformation({
                 // Should be after (doeotu + 1 month - 1 day)
                 return selected.isAfter(
                   establishment.add(1, "month").subtract(1, "day"),
-                  "day"
+                  "day",
                 );
-              }
+              },
             ),
 
         otherwise: (schema) => schema.nullable(),
       }),
     // === Section 12B ===
     section12B: Yup.string().required(
-      t("Please select an option for Section 12(B) of the UGC Act")
+      t("Please select an option for Section 12(B) of the UGC Act"),
     ),
     section12BFileId: Yup.string()
       .nullable()
@@ -356,14 +359,14 @@ export default function AcademicInformation({
             .test(
               t("is-one-month-after"),
               t(
-                "Section12B date must be at least 1 month after Date of Establishment"
+                "Section12B date must be at least 1 month after Date of Establishment",
               ),
               function (value) {
                 const { doeotuDate } = this.options.context;
                 if (!doeotuDate || !value) return true;
 
                 const establishment = dayjs(doeotuDate, "MM-YYYY").startOf(
-                  "month"
+                  "month",
                 );
                 const selected = dayjs(value);
 
@@ -371,16 +374,16 @@ export default function AcademicInformation({
                 // Should be after (doeotu + 1 month - 1 day)
                 return selected.isAfter(
                   establishment.add(1, "month").subtract(1, "day"),
-                  "day"
+                  "day",
                 );
-              }
+              },
             ),
         otherwise: (schema) => schema.nullable(),
       }),
 
     // === Section 3 ===
     section3: Yup.string().required(
-      t("Please select an option for Section 3 of the UGC Act")
+      t("Please select an option for Section 3 of the UGC Act"),
     ),
     // FIX: Corrected the condition from 'section2fDuplicate' to 'section3'.
     section3FileId: Yup.string()
@@ -401,14 +404,14 @@ export default function AcademicInformation({
             .test(
               t("is-one-month-after"),
               t(
-                "Section3 date must be at least 1 month after Date of Establishment"
+                "Section3 date must be at least 1 month after Date of Establishment",
               ),
               function (value) {
                 const { doeotuDate } = this.options.context;
                 if (!doeotuDate || !value) return true;
 
                 const establishment = dayjs(doeotuDate, "MM-YYYY").startOf(
-                  "month"
+                  "month",
                 );
                 const selected = dayjs(value);
 
@@ -416,16 +419,16 @@ export default function AcademicInformation({
                 // Should be after (doeotu + 1 month - 1 day)
                 return selected.isAfter(
                   establishment.add(1, "month").subtract(1, "day"),
-                  "day"
+                  "day",
                 );
-              }
+              },
             ),
         otherwise: (schema) => schema.nullable(),
       }),
 
     // 3.4 Is the university direct under the purview...
     isUniversityministry: Yup.string().required(
-      t("Please select if the university is under a parent Ministry/Authority")
+      t("Please select if the university is under a parent Ministry/Authority"),
     ),
 
     isUniversitystatecentral: Yup.string().when("isUniversityministry", {
@@ -454,14 +457,13 @@ export default function AcademicInformation({
             then: (schema) => schema.required(t("Level is required")),
             otherwise: (schema) => schema.notRequired(),
           }),
-
           numberOfProgrammes: Yup.string()
             .required(t("No. of Programmes is required"))
-            .matches(/^\d+$/, t("Only digits are allowed"))
+            .matches(/^[1-9][0-9]*$/, t("Value cannot start with 0")) // Regex: starts with 1-9
             .test(
-              t("max-programmes"),
+              "max-programmes",
               t("Maximum 10 programmes allowed"),
-              (value) => !value || parseInt(value, 10) <= 10
+              (value) => !value || parseInt(value, 10) <= 10,
             ),
 
           disciplines: Yup.array().when("numberOfProgrammes", {
@@ -480,8 +482,8 @@ export default function AcademicInformation({
                       .matches(
                         /^[A-Za-z.\s]+$/,
                         t(
-                          "Specialization can only contain letters, spaces, and dots"
-                        )
+                          "Specialization can only contain letters, spaces, and dots",
+                        ),
                       ),
 
                     department: Yup.string()
@@ -491,17 +493,17 @@ export default function AcademicInformation({
                       .matches(
                         /^[A-Za-z.\s]+$/,
                         t(
-                          "Department can only contain letters, spaces, and dots"
-                        )
+                          "Department can only contain letters, spaces, and dots",
+                        ),
                       ),
                     sRARecognition: Yup.string().required(
-                      t("SRA Recognition is required")
+                      t("SRA Recognition is required"),
                     ),
-                  })
+                  }),
                 ),
             otherwise: () => Yup.array().notRequired(),
           }),
-        })
+        }),
       )
       .min(1, t("At least one programme is required")),
     sraCompliance: Yup.object({
@@ -509,7 +511,7 @@ export default function AcademicInformation({
         Yup.object({
           selectedSra: ClarificationSchema,
           recognitionDocument: ClarificationSchema,
-        })
+        }),
       ),
       isOffersRecognizedPrograms: ClarificationSchema,
     }),
@@ -536,7 +538,7 @@ export default function AcademicInformation({
       Yup.object({
         level: ClarificationSchema, // only runs your clarification logic
         numberOfPrograms: ClarificationSchema, // same here
-      })
+      }),
     ),
 
     recognizedRegionalUnitsList: Yup.array().of(
@@ -546,7 +548,7 @@ export default function AcademicInformation({
         campusName: ClarificationSchema, // same here
         country: ClarificationSchema, // same here
         state: ClarificationSchema,
-      })
+      }),
     ),
     isRecognized: ClarificationSchema,
 
@@ -681,7 +683,7 @@ export default function AcademicInformation({
   let answered = requiredFields.reduce(
     (count, field) =>
       count + (values[field] !== null && values[field] !== "" ? 1 : 0),
-    0
+    0,
   );
   const ugcSections = [
     {
@@ -742,7 +744,7 @@ export default function AcademicInformation({
         clarificationId,
         payload,
         userInfo?.instRole == "hei" ? "institution" : userInfo?.instRole,
-        institutionId
+        institutionId,
       );
       onUpdate?.();
       setUIsUpadte("Academic details is Update");
@@ -910,7 +912,7 @@ export default function AcademicInformation({
           totalProgramsByLevel:
             formik.values.programmes.length > 0
               ? formik.values.programmes.every(
-                  (prog) => prog.level && prog.numberOfProgrammes
+                  (prog) => prog.level && prog.numberOfProgrammes,
                 )
                 ? formik?.values?.programmes.map((prog) => ({
                     level: prog.level,
@@ -930,13 +932,13 @@ export default function AcademicInformation({
               }
               return acc;
             },
-            {}
+            {},
           ),
         },
       };
       const saveDataStep1 = await updateUniversityStep3(
         userRegId,
-        academicInformationForUniversity
+        academicInformationForUniversity,
       );
 
       UpdateMeassageResponse();
@@ -980,7 +982,7 @@ export default function AcademicInformation({
       });
 
       const filteredSRA = sraFirstOption?.filter((opt) =>
-        values?.sraRecognitions.some((rec) => rec.sraRecognition === opt.value)
+        values?.sraRecognitions.some((rec) => rec.sraRecognition === opt.value),
       );
       updated[index].SRARecognitionOptions = filteredSRA || [];
 
@@ -1053,7 +1055,7 @@ export default function AcademicInformation({
     programmeIndex,
     disciplineIndex,
     field,
-    value
+    value,
   ) => {
     const updated = [...values.programmes];
     updated[programmeIndex].disciplines[disciplineIndex][field] = value;
@@ -1258,7 +1260,7 @@ export default function AcademicInformation({
           }
           // setDegreOption(degreeLevelres);
           // setSraLevelOption(sraLevelOption);
-        }
+        },
       )
       .catch((err) => {
         notify({
@@ -1317,7 +1319,7 @@ export default function AcademicInformation({
       formik.setFieldValue(`${fieldName}FileId`, response?.data?.mediaId);
       formik.setFieldValue(
         `${fieldName}FileUrl`,
-        MEDIA_VIEW_URL + response?.data?.previewUrl
+        MEDIA_VIEW_URL + response?.data?.previewUrl,
       );
     }
     return;
@@ -1354,8 +1356,8 @@ export default function AcademicInformation({
           error?.response?.status === 500
             ? t("Server error (500). Please try again later.")
             : error.message === t("Network Error")
-            ? t("Network error. Check your internet connection.")
-            : t("Something went wrong while uploading."),
+              ? t("Network error. Check your internet connection.")
+              : t("Something went wrong while uploading."),
       };
     }
   };
@@ -1430,7 +1432,7 @@ export default function AcademicInformation({
           });
           formik.setFieldValue(
             `affiliations[${index}].universityOption`,
-            newData
+            newData,
           );
         }
       })
@@ -1458,7 +1460,7 @@ export default function AcademicInformation({
           previewData?.academicInformation,
           getUniversityOptions,
           getAcdamicDegree,
-          getsraRecognizationFirstDropdown
+          getsraRecognizationFirstDropdown,
         );
     }
   }, [previewData]);
@@ -1553,7 +1555,7 @@ export default function AcademicInformation({
       if (clarificationCount > campuses) {
         recognizedRegionalUnitsList = recognizedRegionalUnitsList.slice(
           0,
-          campuses
+          campuses,
         );
       }
 
@@ -1591,10 +1593,58 @@ export default function AcademicInformation({
 
         return acc; // 🔥 REQUIRED
       },
-      {}
+      {},
     );
 
     setFieldValue("programDisciplinesByLevel", programDisciplinesByLevel);
+  }, [formik.values.programmes]);
+
+  useEffect(() => {
+    const existingData = formik.values.programDisciplinesByLevel || {};
+
+    const updatedProgramDisciplinesByLevel = formik.values.programmes.reduce(
+      (acc, prog) => {
+        if (prog.level) {
+          // Map through disciplines and check if we already have data for this level/index
+          acc[prog.level] = prog.disciplines.map((disc, index) => {
+            const prevDiscData = existingData[prog.level]?.[index];
+
+            // Use existing data if it exists, otherwise use defaults
+            return {
+              degreeName: prevDiscData?.degreeName || {
+                isClarificationRequired: false,
+                clarificationMessage: "",
+                clarificationResponse: "",
+              },
+              departmentName: prevDiscData?.departmentName || {
+                isClarificationRequired: false,
+                clarificationMessage: "",
+                clarificationResponse: "",
+              },
+              specializationName: prevDiscData?.specializationName || {
+                isClarificationRequired: false,
+                clarificationMessage: "",
+                clarificationResponse: "",
+              },
+              sraRecognitionStatus: prevDiscData?.sraRecognitionStatus || {
+                isClarificationRequired: false,
+                clarificationMessage: "",
+                clarificationResponse: "",
+              },
+            };
+          });
+        }
+        return acc;
+      },
+      {},
+    );
+
+    // Use a shallow comparison or only update if the structure actually changed
+    // to avoid unnecessary re-renders.
+    setFieldValue(
+      "programDisciplinesByLevel",
+      updatedProgramDisciplinesByLevel,
+    );
   }, [formik.values.programmes]);
 
   const selectedSRARecognitionOptions = useMemo(() => {
@@ -1604,7 +1654,7 @@ export default function AcademicInformation({
     return values.sraRecognitions.reduce((acc, sra) => {
       if (sra?.sraRecognition && Array.isArray(sraFirstOption)) {
         const selected = sraFirstOption.find(
-          (opt) => opt.value === sra.sraRecognition
+          (opt) => opt.value === sra.sraRecognition,
         );
         if (selected && !seen.has(selected.value)) {
           acc.push({ label: selected.label, value: selected.value });
@@ -1638,7 +1688,7 @@ export default function AcademicInformation({
                 <Typography variant="h6">
                   3.1{" "}
                   {t(
-                    "Does_the_university_offer_any_programmes_recognized_by_any_other_Statutory_Regulatory_Authority"
+                    "Does_the_university_offer_any_programmes_recognized_by_any_other_Statutory_Regulatory_Authority",
                   )}{" "}
                   ({t("SRA")}){requireSpan()}
                 </Typography>
@@ -1693,13 +1743,13 @@ export default function AcademicInformation({
                       error={
                         getIn(
                           formik.touched,
-                          `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                          `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
                         ) &&
                         Boolean(
                           getIn(
                             formik.errors,
-                            `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
-                          )
+                            `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
+                          ),
                         )
                       }
                     >
@@ -1712,35 +1762,35 @@ export default function AcademicInformation({
                         name={`sraCompliance.isOffersRecognizedPrograms.clarificationResponse`}
                         value={getIn(
                           values,
-                          `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                          `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
                         )}
                         onChange={(e) => {
                           const value = e.target.value;
                           setFieldValue(
                             `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
-                            value
+                            value,
                           );
                         }}
                         error={
                           getIn(
                             formik.touched,
-                            `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                            `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
                           ) &&
                           Boolean(
                             getIn(
                               formik.errors,
-                              `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
-                            )
+                              `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
+                            ),
                           )
                         }
                         helperText={
                           getIn(
                             formik.touched,
-                            `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                            `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
                           ) &&
                           getIn(
                             formik.errors,
-                            `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                            `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
                           )
                         }
                       />
@@ -1755,7 +1805,7 @@ export default function AcademicInformation({
                     }
                     reply={getIn(
                       formik.values,
-                      `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                      `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`,
                     )}
                   />
                 ) : null}
@@ -1778,14 +1828,15 @@ export default function AcademicInformation({
                                 status === true
                                   ? true
                                   : formik?.values?.sraCompliance
-                                      ?.isOffersRecognizedPrograms
-                                      ?.isClarificationRequired === true
-                                  ? false
-                                  : formik?.values?.sraCompliance
-                                      ?.recognizedPrograms?.[index]?.selectedSra
-                                      ?.isClarificationRequired === true
-                                  ? false
-                                  : true
+                                        ?.isOffersRecognizedPrograms
+                                        ?.isClarificationRequired === true
+                                    ? false
+                                    : formik?.values?.sraCompliance
+                                          ?.recognizedPrograms?.[index]
+                                          ?.selectedSra
+                                          ?.isClarificationRequired === true
+                                      ? false
+                                      : true
                               }
                               fullWidth
                               label={t("select")}
@@ -1795,7 +1846,7 @@ export default function AcademicInformation({
                                 const value = e.target.value;
                                 setFieldValue(
                                   `sraRecognitions[${index}].sraRecognition`,
-                                  value
+                                  value,
                                 );
                                 const updated = [
                                   ...formik.values.sraRecognitions,
@@ -1806,7 +1857,7 @@ export default function AcademicInformation({
 
                                 setSelectedSrs((prev) => {
                                   const filtered = prev.filter(
-                                    (v) => v !== oldValue
+                                    (v) => v !== oldValue,
                                   ); // remove old
                                   return [...filtered, value]; // add new
                                 });
@@ -1818,7 +1869,7 @@ export default function AcademicInformation({
                                 Boolean(
                                   errors?.sraRecognitions?.[index]?.[
                                     "sraRecognition"
-                                  ]
+                                  ],
                                 )
                               }
                               helperText={
@@ -1832,7 +1883,7 @@ export default function AcademicInformation({
                               options={sraFirstOption?.filter(
                                 (opt) =>
                                   !selectedSrs.includes(opt.value) ||
-                                  opt.value === sra?.["sraRecognition"]
+                                  opt.value === sra?.["sraRecognition"],
                               )}
                               sx={styeleTextDropdwon}
                               MenuProps={{
@@ -1870,13 +1921,13 @@ export default function AcademicInformation({
                                   error={
                                     getIn(
                                       formik.touched,
-                                      `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                      `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
                                     ) &&
                                     Boolean(
                                       getIn(
                                         formik.errors,
-                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
-                                      )
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
+                                      ),
                                     )
                                   }
                                 >
@@ -1889,35 +1940,35 @@ export default function AcademicInformation({
                                     name={`sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`}
                                     value={getIn(
                                       values,
-                                      `sraCompliance.recognizedPrograms.${index}.selectedSra.clarificationResponse`
+                                      `sraCompliance.recognizedPrograms.${index}.selectedSra.clarificationResponse`,
                                     )}
                                     onChange={(e) => {
                                       const value = e.target.value;
                                       setFieldValue(
                                         `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
-                                        value
+                                        value,
                                       );
                                     }}
                                     error={
                                       getIn(
                                         formik.touched,
-                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
                                       ) &&
                                       Boolean(
                                         getIn(
                                           formik.errors,
-                                          `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
-                                        )
+                                          `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
+                                        ),
                                       )
                                     }
                                     helperText={
                                       getIn(
                                         formik.touched,
-                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
                                       ) &&
                                       getIn(
                                         formik.errors,
-                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
                                       )
                                     }
                                   />
@@ -1934,7 +1985,7 @@ export default function AcademicInformation({
                                 }
                                 reply={getIn(
                                   formik.values,
-                                  `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                  `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`,
                                 )}
                               />
                             ) : null}
@@ -1951,21 +2002,21 @@ export default function AcademicInformation({
                                   status === true
                                     ? true
                                     : formik?.values?.sraCompliance
-                                        ?.isOffersRecognizedPrograms
-                                        ?.isClarificationRequired === true
-                                    ? false
-                                    : formik?.values?.sraCompliance
-                                        ?.recognizedPrograms?.[index]
-                                        ?.selectedSra
-                                        ?.isClarificationRequired === true
-                                    ? false
-                                    : true
+                                          ?.isOffersRecognizedPrograms
+                                          ?.isClarificationRequired === true
+                                      ? false
+                                      : formik?.values?.sraCompliance
+                                            ?.recognizedPrograms?.[index]
+                                            ?.selectedSra
+                                            ?.isClarificationRequired === true
+                                        ? false
+                                        : true
                                 }
                                 name={`sraRecognitions[${index}].isSRAFile`}
                                 value={sra?.isSRAFile}
                                 onClear={() => {
                                   handleFileClear(
-                                    `sraRecognitions[${index}].isSRAFile`
+                                    `sraRecognitions[${index}].isSRAFile`,
                                   );
                                 }}
                                 acceptedFileTypes={values?.isSRAFileType}
@@ -1973,23 +2024,23 @@ export default function AcademicInformation({
                                   handleFileSelect(
                                     file,
                                     error,
-                                    `sraRecognitions[${index}].isSRAFile`
+                                    `sraRecognitions[${index}].isSRAFile`,
                                   );
                                 }}
                                 onUpload={async (file) => {
                                   const response = await handleUpload(
                                     file,
-                                    `sraRecognitions[${index}].isSRAFile`
+                                    `sraRecognitions[${index}].isSRAFile`,
                                   );
                                   if (response?.success) {
                                     handleUploadSuccess(
                                       response,
-                                      `sraRecognitions[${index}].isSRAFile`
+                                      `sraRecognitions[${index}].isSRAFile`,
                                     );
                                     dispatch(setUploadFileTitle(false));
                                     await formik.setFieldValue(
                                       `sraRecognitions[${index}].isSRAFileId`,
-                                      response?.data?.mediaId || ""
+                                      response?.data?.mediaId || "",
                                     );
                                     return response;
                                   }
@@ -2033,36 +2084,36 @@ export default function AcademicInformation({
                                     name={`sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`}
                                     value={getIn(
                                       values,
-                                      `sraCompliance.recognizedPrograms.${index}.recognitionDocument.clarificationResponse`
+                                      `sraCompliance.recognizedPrograms.${index}.recognitionDocument.clarificationResponse`,
                                     )}
                                     multiline
                                     rows={2} // You can adjust this number based on the desired height
                                     onChange={(e) => {
                                       formik.setFieldValue(
                                         `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`,
-                                        e.target.value
+                                        e.target.value,
                                       );
                                     }}
                                     error={
                                       getIn(
                                         formik.touched,
-                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`,
                                       ) &&
                                       Boolean(
                                         getIn(
                                           formik.errors,
-                                          `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
-                                        )
+                                          `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`,
+                                        ),
                                       )
                                     }
                                     helperText={
                                       getIn(
                                         formik.touched,
-                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`,
                                       ) &&
                                       getIn(
                                         formik.errors,
-                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`,
                                       )
                                     }
                                   />
@@ -2079,7 +2130,7 @@ export default function AcademicInformation({
                                 }
                                 reply={getIn(
                                   formik.values,
-                                  `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                  `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`,
                                 )}
                               />
                             ) : null}
@@ -2135,7 +2186,7 @@ export default function AcademicInformation({
                                     updated.splice(index, 1);
                                     setFieldValue("sraRecognitions", updated);
                                     setSelectedSrs((prev) =>
-                                      prev.filter((val) => val !== removedSrs)
+                                      prev.filter((val) => val !== removedSrs),
                                     );
                                   }}
                                   size="large"
@@ -2159,7 +2210,7 @@ export default function AcademicInformation({
                 <Typography variant="h6">
                   3.2{" "}
                   {t(
-                    "Does_the_university_have_a_duly_recognized_Regional_Centre_Offshore_off_campus_multiple_campus_PG_Center"
+                    "Does_the_university_have_a_duly_recognized_Regional_Centre_Offshore_off_campus_multiple_campus_PG_Center",
                   )}
                   {requireSpan()}
                 </Typography>
@@ -2172,7 +2223,7 @@ export default function AcademicInformation({
                       e,
                       "nameofcampus",
                       "hasRegionalCentre",
-                      ""
+                      "",
                     )
                   }
                   onBlur={handleBlur}
@@ -2220,32 +2271,32 @@ export default function AcademicInformation({
                         name={`isRecognized.clarificationResponse`}
                         value={getIn(
                           values,
-                          `isRecognized.clarificationResponse`
+                          `isRecognized.clarificationResponse`,
                         )}
                         onChange={(e) =>
                           formik.setFieldValue(
                             `isRecognized.clarificationResponse`,
-                            e.target.value
+                            e.target.value,
                           )
                         }
                         error={Boolean(
                           getIn(
                             formik.touched,
-                            `isRecognized.clarificationResponse`
+                            `isRecognized.clarificationResponse`,
                           ) &&
-                            getIn(
-                              formik.errors,
-                              `isRecognized.clarificationResponse`
-                            )
+                          getIn(
+                            formik.errors,
+                            `isRecognized.clarificationResponse`,
+                          ),
                         )}
                         helperText={
                           getIn(
                             formik.touched,
-                            `isRecognized.clarificationResponse`
+                            `isRecognized.clarificationResponse`,
                           ) &&
                           getIn(
                             formik.errors,
-                            `isRecognized.clarificationResponse`
+                            `isRecognized.clarificationResponse`,
                           )
                         }
                       />
@@ -2257,7 +2308,7 @@ export default function AcademicInformation({
                     message={formik?.values?.isRecognized?.clarificationMessage}
                     reply={getIn(
                       formik.values,
-                      `isRecognized.clarificationResponse`
+                      `isRecognized.clarificationResponse`,
                     )}
                   />
                 ) : null}
@@ -2278,13 +2329,14 @@ export default function AcademicInformation({
                             status === true
                               ? true
                               : formik?.values?.isRecognized
-                                  ?.isClarificationRequired === true
-                              ? false
-                              : formik?.values?.recognizedRegionalUnitsList?.[
-                                  index
-                                ]?.campusName?.isClarificationRequired === true
-                              ? false
-                              : true
+                                    ?.isClarificationRequired === true
+                                ? false
+                                : formik?.values?.recognizedRegionalUnitsList?.[
+                                      index
+                                    ]?.campusName?.isClarificationRequired ===
+                                    true
+                                  ? false
+                                  : true
                           }
                           autoComplete="off"
                           fullWidth
@@ -2328,14 +2380,14 @@ export default function AcademicInformation({
                                 }
                                 value={getIn(
                                   values,
-                                  `recognizedRegionalUnitsList.${index}.campusName.clarificationResponse`
+                                  `recognizedRegionalUnitsList.${index}.campusName.clarificationResponse`,
                                 )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
                                       index,
                                     ]}.campusName.clarificationResponse`,
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                                 error={Boolean(
@@ -2343,27 +2395,27 @@ export default function AcademicInformation({
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.campusName.clarificationResponse`
+                                    ]}.campusName.clarificationResponse`,
                                   ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `recognizedRegionalUnitsList.${[
-                                        index,
-                                      ]}.campusName.clarificationResponse`
-                                    )
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.campusName.clarificationResponse`,
+                                  ),
                                 )}
                                 helperText={
                                   getIn(
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.campusName.clarificationResponse`
+                                    ]}.campusName.clarificationResponse`,
                                   ) &&
                                   getIn(
                                     formik.errors,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.campusName.clarificationResponse`
+                                    ]}.campusName.clarificationResponse`,
                                   )
                                 }
                               />
@@ -2381,7 +2433,7 @@ export default function AcademicInformation({
                               formik.values,
                               `recognizedRegionalUnitsList.${[
                                 index,
-                              ]}.campusName.clarificationResponse`
+                              ]}.campusName.clarificationResponse`,
                             )}
                           />
                         ) : null}
@@ -2390,7 +2442,7 @@ export default function AcademicInformation({
                       <Grid size={{ xs: 12, md: 6 }}>
                         <Typography variant="h6">
                           {t(
-                            "Upload_UGC_MoE_approval_letter_provision_in_the_university_act"
+                            "Upload_UGC_MoE_approval_letter_provision_in_the_university_act",
                           )}
                         </Typography>
                         <Box
@@ -2404,14 +2456,14 @@ export default function AcademicInformation({
                               status === true
                                 ? true
                                 : formik?.values?.isRecognized
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : formik?.values?.recognizedRegionalUnitsList?.[
-                                    index
-                                  ]?.approvalDocument
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : true
+                                      ?.isClarificationRequired === true
+                                  ? false
+                                  : formik?.values
+                                        ?.recognizedRegionalUnitsList?.[index]
+                                        ?.approvalDocument
+                                        ?.isClarificationRequired === true
+                                    ? false
+                                    : true
                             }
                             name={`campuses[${index}].uploadUGC`}
                             // value={values?.[`campuses[${index}].uploadUGC`]}
@@ -2424,7 +2476,7 @@ export default function AcademicInformation({
                               handleFileSelect(
                                 file,
                                 error,
-                                `campuses[${index}].uploadUGC`
+                                `campuses[${index}].uploadUGC`,
                               );
                               if (file != null) {
                                 dispatch(setUploadFileTitle(true));
@@ -2433,17 +2485,17 @@ export default function AcademicInformation({
                             onUpload={async (file) => {
                               const response = await handleUpload(
                                 file,
-                                `campuses[${index}].uploadUGC`
+                                `campuses[${index}].uploadUGC`,
                               );
                               if (response?.success) {
                                 handleUploadSuccess(
                                   response,
-                                  `campuses[${index}].uploadUGC`
+                                  `campuses[${index}].uploadUGC`,
                                 );
                                 dispatch(setUploadFileTitle(false));
                                 await formik.setFieldValue(
                                   `campuses[${index}].uploadUGCFileId`,
-                                  response?.data?.mediaId || ""
+                                  response?.data?.mediaId || "",
                                 );
                                 dispatch(setUploadFileTitle(false));
                                 return response;
@@ -2489,14 +2541,14 @@ export default function AcademicInformation({
                                 }
                                 value={getIn(
                                   values,
-                                  `recognizedRegionalUnitsList.${index}.approvalDocument.clarificationResponse`
+                                  `recognizedRegionalUnitsList.${index}.approvalDocument.clarificationResponse`,
                                 )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
                                       index,
                                     ]}.approvalDocument.clarificationResponse`,
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                                 error={Boolean(
@@ -2504,27 +2556,27 @@ export default function AcademicInformation({
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.approvalDocument.clarificationResponse`
+                                    ]}.approvalDocument.clarificationResponse`,
                                   ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `recognizedRegionalUnitsList.${[
-                                        index,
-                                      ]}.approvalDocument.clarificationResponse`
-                                    )
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.approvalDocument.clarificationResponse`,
+                                  ),
                                 )}
                                 helperText={
                                   getIn(
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.approvalDocument.clarificationResponse`
+                                    ]}.approvalDocument.clarificationResponse`,
                                   ) &&
                                   getIn(
                                     formik.errors,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.approvalDocument.clarificationResponse`
+                                    ]}.approvalDocument.clarificationResponse`,
                                   )
                                 }
                               />
@@ -2542,7 +2594,7 @@ export default function AcademicInformation({
                               formik.values,
                               `recognizedRegionalUnitsList.${[
                                 index,
-                              ]}.approvalDocument.clarificationResponse`
+                              ]}.approvalDocument.clarificationResponse`,
                             )}
                           />
                         ) : null}
@@ -2555,13 +2607,14 @@ export default function AcademicInformation({
                               status === true
                                 ? true
                                 : formik?.values?.isRecognized
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : formik?.values?.recognizedRegionalUnitsList?.[
-                                    index
-                                  ]?.country?.isClarificationRequired === true
-                                ? false
-                                : true
+                                      ?.isClarificationRequired === true
+                                  ? false
+                                  : formik?.values
+                                        ?.recognizedRegionalUnitsList?.[index]
+                                        ?.country?.isClarificationRequired ===
+                                      true
+                                    ? false
+                                    : true
                             }
                             sx={{ color: "grey" }}
                             row
@@ -2587,14 +2640,14 @@ export default function AcademicInformation({
                                 status === true
                                   ? true
                                   : formik?.values?.isRecognized
-                                      ?.isClarificationRequired === true
-                                  ? false
-                                  : formik?.values
-                                      ?.recognizedRegionalUnitsList?.[index]
-                                      ?.country?.isClarificationRequired ===
-                                    true
-                                  ? false
-                                  : true
+                                        ?.isClarificationRequired === true
+                                    ? false
+                                    : formik?.values
+                                          ?.recognizedRegionalUnitsList?.[index]
+                                          ?.country?.isClarificationRequired ===
+                                        true
+                                      ? false
+                                      : true
                               }
                             />
                             <FormControlLabel
@@ -2602,14 +2655,14 @@ export default function AcademicInformation({
                                 status === true
                                   ? true
                                   : formik?.values?.isRecognized
-                                      ?.isClarificationRequired === true
-                                  ? false
-                                  : formik?.values
-                                      ?.recognizedRegionalUnitsList?.[index]
-                                      ?.country?.isClarificationRequired ===
-                                    true
-                                  ? false
-                                  : true
+                                        ?.isClarificationRequired === true
+                                    ? false
+                                    : formik?.values
+                                          ?.recognizedRegionalUnitsList?.[index]
+                                          ?.country?.isClarificationRequired ===
+                                        true
+                                      ? false
+                                      : true
                               }
                               value="no"
                               control={<Radio sx={{ color: "grey" }} />}
@@ -2641,14 +2694,14 @@ export default function AcademicInformation({
                                 }
                                 value={getIn(
                                   values,
-                                  `recognizedRegionalUnitsList.${index}.country.clarificationResponse`
+                                  `recognizedRegionalUnitsList.${index}.country.clarificationResponse`,
                                 )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
                                       index,
                                     ]}.country.clarificationResponse`,
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                                 error={Boolean(
@@ -2656,27 +2709,27 @@ export default function AcademicInformation({
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.country.clarificationResponse`
+                                    ]}.country.clarificationResponse`,
                                   ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `recognizedRegionalUnitsList.${[
-                                        index,
-                                      ]}.country.clarificationResponse`
-                                    )
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.country.clarificationResponse`,
+                                  ),
                                 )}
                                 helperText={
                                   getIn(
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.country.clarificationResponse`
+                                    ]}.country.clarificationResponse`,
                                   ) &&
                                   getIn(
                                     formik.errors,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.country.clarificationResponse`
+                                    ]}.country.clarificationResponse`,
                                   )
                                 }
                               />
@@ -2694,7 +2747,7 @@ export default function AcademicInformation({
                               formik.values,
                               `recognizedRegionalUnitsList.${[
                                 index,
-                              ]}.country.clarificationResponse`
+                              ]}.country.clarificationResponse`,
                             )}
                           />
                         ) : null}
@@ -2705,17 +2758,19 @@ export default function AcademicInformation({
                               status === true
                                 ? true
                                 : formik?.values?.isRecognized
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : formik?.values?.recognizedRegionalUnitsList?.[
-                                    index
-                                  ]?.country?.isClarificationRequired === true
-                                ? false
-                                : formik?.values?.recognizedRegionalUnitsList?.[
-                                    index
-                                  ]?.state?.isClarificationRequired === true
-                                ? false
-                                : true
+                                      ?.isClarificationRequired === true
+                                  ? false
+                                  : formik?.values
+                                        ?.recognizedRegionalUnitsList?.[index]
+                                        ?.country?.isClarificationRequired ===
+                                      true
+                                    ? false
+                                    : formik?.values
+                                          ?.recognizedRegionalUnitsList?.[index]
+                                          ?.state?.isClarificationRequired ===
+                                        true
+                                      ? false
+                                      : true
                             }
                             fullWidth
                             label={t("select")}
@@ -2752,17 +2807,19 @@ export default function AcademicInformation({
                               status === true
                                 ? true
                                 : formik?.values?.isRecognized
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : formik?.values?.recognizedRegionalUnitsList?.[
-                                    index
-                                  ]?.country?.isClarificationRequired === true
-                                ? false
-                                : formik?.values?.recognizedRegionalUnitsList?.[
-                                    index
-                                  ]?.state?.isClarificationRequired === true
-                                ? false
-                                : true
+                                      ?.isClarificationRequired === true
+                                  ? false
+                                  : formik?.values
+                                        ?.recognizedRegionalUnitsList?.[index]
+                                        ?.country?.isClarificationRequired ===
+                                      true
+                                    ? false
+                                    : formik?.values
+                                          ?.recognizedRegionalUnitsList?.[index]
+                                          ?.state?.isClarificationRequired ===
+                                        true
+                                      ? false
+                                      : true
                             }
                             fullWidth
                             label="Enter Country Name"
@@ -2804,14 +2861,14 @@ export default function AcademicInformation({
                                 }
                                 value={getIn(
                                   values,
-                                  `recognizedRegionalUnitsList.${index}.state.clarificationResponse`
+                                  `recognizedRegionalUnitsList.${index}.state.clarificationResponse`,
                                 )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
                                       index,
                                     ]}.state.clarificationResponse`,
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                                 error={Boolean(
@@ -2819,27 +2876,27 @@ export default function AcademicInformation({
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.state.clarificationResponse`
+                                    ]}.state.clarificationResponse`,
                                   ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `recognizedRegionalUnitsList.${[
-                                        index,
-                                      ]}.state.clarificationResponse`
-                                    )
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.state.clarificationResponse`,
+                                  ),
                                 )}
                                 helperText={
                                   getIn(
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.state.clarificationResponse`
+                                    ]}.state.clarificationResponse`,
                                   ) &&
                                   getIn(
                                     formik.errors,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.state.clarificationResponse`
+                                    ]}.state.clarificationResponse`,
                                   )
                                 }
                               />
@@ -2857,7 +2914,7 @@ export default function AcademicInformation({
                               formik.values,
                               `recognizedRegionalUnitsList.${[
                                 index,
-                              ]}.state.clarificationResponse`
+                              ]}.state.clarificationResponse`,
                             )}
                           />
                         ) : null}
@@ -2870,13 +2927,13 @@ export default function AcademicInformation({
                             status === true
                               ? true
                               : formik?.values?.isRecognized
-                                  ?.isClarificationRequired === true
-                              ? false
-                              : formik?.values?.recognizedRegionalUnitsList?.[
-                                  index
-                                ]?.address?.isClarificationRequired === true
-                              ? false
-                              : true
+                                    ?.isClarificationRequired === true
+                                ? false
+                                : formik?.values?.recognizedRegionalUnitsList?.[
+                                      index
+                                    ]?.address?.isClarificationRequired === true
+                                  ? false
+                                  : true
                           }
                           autoComplete="off"
                           fullWidth
@@ -2918,14 +2975,14 @@ export default function AcademicInformation({
                                 }
                                 value={getIn(
                                   values,
-                                  `recognizedRegionalUnitsList.${index}.address.clarificationResponse`
+                                  `recognizedRegionalUnitsList.${index}.address.clarificationResponse`,
                                 )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
                                       index,
                                     ]}.address.clarificationResponse`,
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                                 error={Boolean(
@@ -2933,27 +2990,27 @@ export default function AcademicInformation({
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.address.clarificationResponse`
+                                    ]}.address.clarificationResponse`,
                                   ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `recognizedRegionalUnitsList.${[
-                                        index,
-                                      ]}.address.clarificationResponse`
-                                    )
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.address.clarificationResponse`,
+                                  ),
                                 )}
                                 helperText={
                                   getIn(
                                     formik.touched,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.address.clarificationResponse`
+                                    ]}.address.clarificationResponse`,
                                   ) &&
                                   getIn(
                                     formik.errors,
                                     `recognizedRegionalUnitsList.${[
                                       index,
-                                    ]}.address.clarificationResponse`
+                                    ]}.address.clarificationResponse`,
                                   )
                                 }
                               />
@@ -2971,7 +3028,7 @@ export default function AcademicInformation({
                               formik.values,
                               `recognizedRegionalUnitsList.${[
                                 index,
-                              ]}.address.clarificationResponse`
+                              ]}.address.clarificationResponse`,
                             )}
                           />
                         ) : null}
@@ -3053,7 +3110,7 @@ export default function AcademicInformation({
                           e,
                           `${section.name}File`,
                           section.name,
-                          `${section.name}Date`
+                          `${section.name}Date`,
                         )
                       }
                       sx={{ color: "grey" }}
@@ -3101,32 +3158,32 @@ export default function AcademicInformation({
                             name={`ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`}
                             value={getIn(
                               values,
-                              `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                              `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
                             )}
                             onChange={(e) =>
                               formik.setFieldValue(
                                 `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
-                                e.target.value
+                                e.target.value,
                               )
                             }
                             error={Boolean(
                               getIn(
                                 formik.touched,
-                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
                               ) &&
-                                getIn(
-                                  formik.errors,
-                                  `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
-                                )
+                              getIn(
+                                formik.errors,
+                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
+                              ),
                             )}
                             helperText={
                               getIn(
                                 formik.touched,
-                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
                               ) &&
                               getIn(
                                 formik.errors,
-                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                                `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
                               )
                             }
                           />
@@ -3142,7 +3199,7 @@ export default function AcademicInformation({
                         }
                         reply={getIn(
                           formik.values,
-                          `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                          `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
                         )}
                       />
                     ) : null}
@@ -3159,16 +3216,16 @@ export default function AcademicInformation({
                               status === true
                                 ? true
                                 : formik?.values?.ugcRecognitionDetails?.[
-                                    section.label
-                                  ]?.recognitionStatus
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : formik?.values?.ugcRecognitionDetails?.[
-                                    section.label
-                                  ]?.recognitionDocument
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : true
+                                      section.label
+                                    ]?.recognitionStatus
+                                      ?.isClarificationRequired === true
+                                  ? false
+                                  : formik?.values?.ugcRecognitionDetails?.[
+                                        section.label
+                                      ]?.recognitionDocument
+                                        ?.isClarificationRequired === true
+                                    ? false
+                                    : true
                             }
                             name={`${section.name}File`}
                             value={values?.[`${section.name}File`]}
@@ -3180,22 +3237,22 @@ export default function AcademicInformation({
                               handleFileSelect(
                                 file,
                                 error,
-                                `${section.name}File`
+                                `${section.name}File`,
                               );
                             }}
                             onUpload={async (file) => {
                               const response = await handleUpload(
                                 file,
-                                `${section.name}File`
+                                `${section.name}File`,
                               );
                               if (response?.success) {
                                 handleUploadSuccess(
                                   response,
-                                  `${section.name}`
+                                  `${section.name}`,
                                 );
                                 await formik.setFieldValue(
                                   `${section.name}FileId`,
-                                  response?.data?.mediaId || ""
+                                  response?.data?.mediaId || "",
                                 );
                                 return response;
                               }
@@ -3238,32 +3295,32 @@ export default function AcademicInformation({
                                 name={`ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`}
                                 value={getIn(
                                   values,
-                                  `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                  `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
                                 )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
-                                    e.target.value
+                                    e.target.value,
                                   )
                                 }
                                 error={Boolean(
                                   getIn(
                                     formik.touched,
-                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
                                   ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
-                                    )
+                                  getIn(
+                                    formik.errors,
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
+                                  ),
                                 )}
                                 helperText={
                                   getIn(
                                     formik.touched,
-                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
                                   ) &&
                                   getIn(
                                     formik.errors,
-                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
                                   )
                                 }
                               />
@@ -3281,7 +3338,7 @@ export default function AcademicInformation({
                             }
                             reply={getIn(
                               formik.values,
-                              `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                              `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
                             )}
                           />
                         ) : null}
@@ -3293,16 +3350,16 @@ export default function AcademicInformation({
                               status === true
                                 ? true
                                 : formik?.values?.ugcRecognitionDetails?.[
-                                    section.label
-                                  ]?.recognitionStatus
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : formik?.values?.ugcRecognitionDetails?.[
-                                    section.label
-                                  ]?.dateOfRecognition
-                                    ?.isClarificationRequired === true
-                                ? false
-                                : true
+                                      section.label
+                                    ]?.recognitionStatus
+                                      ?.isClarificationRequired === true
+                                  ? false
+                                  : formik?.values?.ugcRecognitionDetails?.[
+                                        section.label
+                                      ]?.dateOfRecognition
+                                        ?.isClarificationRequired === true
+                                    ? false
+                                    : true
                             }
                             fullWidth
                             views={["year", "month", "day"]}
@@ -3335,7 +3392,7 @@ export default function AcademicInformation({
                                     : " ",
                                 error: Boolean(
                                   formik.touched?.[dateKey] &&
-                                    formik.errors?.[dateKey]
+                                  formik.errors?.[dateKey],
                                 ),
                                 size: "small",
                                 style: textField,
@@ -3366,32 +3423,32 @@ export default function AcademicInformation({
                                   name={`ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`}
                                   value={getIn(
                                     values,
-                                    `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                    `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
                                   )}
                                   onChange={(e) =>
                                     formik.setFieldValue(
                                       `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
-                                      e.target.value
+                                      e.target.value,
                                     )
                                   }
                                   error={Boolean(
                                     getIn(
                                       formik.touched,
-                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
                                     ) &&
-                                      getIn(
-                                        formik.errors,
-                                        `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
-                                      )
+                                    getIn(
+                                      formik.errors,
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
+                                    ),
                                   )}
                                   helperText={
                                     getIn(
                                       formik.touched,
-                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
                                     ) &&
                                     getIn(
                                       formik.errors,
-                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
                                     )
                                   }
                                 />
@@ -3409,7 +3466,7 @@ export default function AcademicInformation({
                               }
                               reply={getIn(
                                 formik.values,
-                                `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
                               )}
                             />
                           ) : null}
@@ -3424,7 +3481,7 @@ export default function AcademicInformation({
               <Typography variant="h6">
                 3.4{" "}
                 {t(
-                  "Is_the_university_direct_under_the_purview_of_the_parent_Ministry_Authority"
+                  "Is_the_university_direct_under_the_purview_of_the_parent_Ministry_Authority",
                 )}
                 {requireSpan()}
               </Typography>
@@ -3493,7 +3550,7 @@ export default function AcademicInformation({
                         value={
                           getIn(
                             formik.values,
-                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse"
+                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse",
                           ) || ""
                         }
                         onChange={formik.handleChange}
@@ -3501,21 +3558,21 @@ export default function AcademicInformation({
                         error={Boolean(
                           getIn(
                             formik.touched,
-                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse"
+                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse",
                           ) &&
-                            getIn(
-                              formik.errors,
-                              "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse"
-                            )
+                          getIn(
+                            formik.errors,
+                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse",
+                          ),
                         )}
                         helperText={
                           getIn(
                             formik.touched,
-                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse"
+                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse",
                           ) &&
                           getIn(
                             formik.errors,
-                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse"
+                            "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse",
                           )
                         }
                       />
@@ -3530,7 +3587,7 @@ export default function AcademicInformation({
                     }
                     reply={getIn(
                       formik.values,
-                      "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse"
+                      "parentMinistryJurisdiction.isUnderJurisdiction.clarificationResponse",
                     )}
                   />
                 ) : null}
@@ -3556,14 +3613,14 @@ export default function AcademicInformation({
                         status === true
                           ? true
                           : formik?.values?.parentMinistryJurisdiction
-                              ?.isUnderJurisdiction?.isClarificationRequired ===
-                            true
-                          ? false
-                          : formik?.values?.parentMinistryJurisdiction
-                              ?.jurisdictionType?.isClarificationRequired ===
-                            true
-                          ? false
-                          : true
+                                ?.isUnderJurisdiction
+                                ?.isClarificationRequired === true
+                            ? false
+                            : formik?.values?.parentMinistryJurisdiction
+                                  ?.jurisdictionType
+                                  ?.isClarificationRequired === true
+                              ? false
+                              : true
                       }
                     />
                     <FormControlLabel
@@ -3574,14 +3631,14 @@ export default function AcademicInformation({
                         status === true
                           ? true
                           : formik?.values?.parentMinistryJurisdiction
-                              ?.isUnderJurisdiction?.isClarificationRequired ===
-                            true
-                          ? false
-                          : formik?.values?.parentMinistryJurisdiction
-                              ?.jurisdictionType?.isClarificationRequired ===
-                            true
-                          ? false
-                          : true
+                                ?.isUnderJurisdiction
+                                ?.isClarificationRequired === true
+                            ? false
+                            : formik?.values?.parentMinistryJurisdiction
+                                  ?.jurisdictionType
+                                  ?.isClarificationRequired === true
+                              ? false
+                              : true
                       }
                     />
                   </RadioGroup>
@@ -3612,7 +3669,7 @@ export default function AcademicInformation({
                           value={
                             getIn(
                               formik.values,
-                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse",
                             ) || ""
                           }
                           onChange={formik.handleChange}
@@ -3620,21 +3677,21 @@ export default function AcademicInformation({
                           error={Boolean(
                             getIn(
                               formik.touched,
-                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse",
                             ) &&
-                              getIn(
-                                formik.errors,
-                                "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
-                              )
+                            getIn(
+                              formik.errors,
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse",
+                            ),
                           )}
                           helperText={
                             getIn(
                               formik.touched,
-                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse",
                             ) &&
                             getIn(
                               formik.errors,
-                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                              "parentMinistryJurisdiction.jurisdictionType.clarificationResponse",
                             )
                           }
                         />
@@ -3649,7 +3706,7 @@ export default function AcademicInformation({
                       }
                       reply={getIn(
                         formik.values,
-                        "parentMinistryJurisdiction.jurisdictionType.clarificationResponse"
+                        "parentMinistryJurisdiction.jurisdictionType.clarificationResponse",
                       )}
                     />
                   ) : null}
@@ -3665,14 +3722,14 @@ export default function AcademicInformation({
                       status === true
                         ? true
                         : formik?.values?.parentMinistryJurisdiction
-                            ?.isUnderJurisdiction?.isClarificationRequired ===
-                          true
-                        ? false
-                        : formik?.values?.parentMinistryJurisdiction
-                            ?.nameOfTheMinistry?.isClarificationRequired ===
-                          true
-                        ? false
-                        : true
+                              ?.isUnderJurisdiction?.isClarificationRequired ===
+                            true
+                          ? false
+                          : formik?.values?.parentMinistryJurisdiction
+                                ?.nameOfTheMinistry?.isClarificationRequired ===
+                              true
+                            ? false
+                            : true
                     }
                     fullWidth
                     label={t("Select")}
@@ -3722,7 +3779,7 @@ export default function AcademicInformation({
                           value={
                             getIn(
                               formik.values,
-                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse",
                             ) || ""
                           }
                           onChange={formik.handleChange}
@@ -3730,21 +3787,21 @@ export default function AcademicInformation({
                           error={Boolean(
                             getIn(
                               formik.touched,
-                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse",
                             ) &&
-                              getIn(
-                                formik.errors,
-                                "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
-                              )
+                            getIn(
+                              formik.errors,
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse",
+                            ),
                           )}
                           helperText={
                             getIn(
                               formik.touched,
-                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse",
                             ) &&
                             getIn(
                               formik.errors,
-                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                              "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse",
                             )
                           }
                         />
@@ -3759,7 +3816,7 @@ export default function AcademicInformation({
                       }
                       reply={getIn(
                         formik.values,
-                        "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse"
+                        "parentMinistryJurisdiction.nameOfTheMinistry.clarificationResponse",
                       )}
                     />
                   ) : null}
@@ -3777,14 +3834,14 @@ export default function AcademicInformation({
                         status === true
                           ? true
                           : formik?.values?.parentMinistryJurisdiction
-                              ?.isUnderJurisdiction?.isClarificationRequired ===
-                            true
-                          ? false
-                          : formik?.values?.parentMinistryJurisdiction
-                              ?.jurisdictionDocument
-                              ?.isClarificationRequired === true
-                          ? false
-                          : true
+                                ?.isUnderJurisdiction
+                                ?.isClarificationRequired === true
+                            ? false
+                            : formik?.values?.parentMinistryJurisdiction
+                                  ?.jurisdictionDocument
+                                  ?.isClarificationRequired === true
+                              ? false
+                              : true
                       }
                       name="isministryFile"
                       value={values?.isministryFile}
@@ -3798,7 +3855,7 @@ export default function AcademicInformation({
                       onUpload={async (file) => {
                         const response = await handleUpload(
                           file,
-                          "isministryFile"
+                          "isministryFile",
                         );
                         if (response?.success) {
                           handleUploadSuccess(response, "isministry");
@@ -3842,7 +3899,7 @@ export default function AcademicInformation({
                           value={
                             getIn(
                               formik.values,
-                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse",
                             ) || ""
                           }
                           onChange={formik.handleChange}
@@ -3850,21 +3907,21 @@ export default function AcademicInformation({
                           error={Boolean(
                             getIn(
                               formik.touched,
-                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse",
                             ) &&
-                              getIn(
-                                formik.errors,
-                                "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
-                              )
+                            getIn(
+                              formik.errors,
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse",
+                            ),
                           )}
                           helperText={
                             getIn(
                               formik.touched,
-                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse",
                             ) &&
                             getIn(
                               formik.errors,
-                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                              "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse",
                             )
                           }
                         />
@@ -3880,7 +3937,7 @@ export default function AcademicInformation({
                       }
                       reply={getIn(
                         formik.values,
-                        "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse"
+                        "parentMinistryJurisdiction.jurisdictionDocument.clarificationResponse",
                       )}
                     />
                   ) : null}
@@ -3922,7 +3979,7 @@ export default function AcademicInformation({
                             handleProgrammeChange(
                               pIndex,
                               "level",
-                              e.target.value
+                              e.target.value,
                             );
                           }}
                           onBlur={handleBlur}
@@ -3938,7 +3995,7 @@ export default function AcademicInformation({
                           options={levelOption.filter(
                             (opt) =>
                               !selectedLevels.includes(opt.value) ||
-                              opt.value === prog.level
+                              opt.value === prog.level,
                           )}
                           sx={styeleTextDropdwon}
                         />
@@ -3964,7 +4021,7 @@ export default function AcademicInformation({
                                 value={
                                   getIn(
                                     formik.values,
-                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`,
                                   ) || ""
                                 }
                                 onChange={formik.handleChange} // or your setFieldValue, but see note below
@@ -3972,21 +4029,21 @@ export default function AcademicInformation({
                                 error={Boolean(
                                   getIn(
                                     formik.touched,
-                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`,
                                   ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
-                                    )
+                                  getIn(
+                                    formik.errors,
+                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`,
+                                  ),
                                 )}
                                 helperText={
                                   getIn(
                                     formik.touched,
-                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`,
                                   ) &&
                                   getIn(
                                     formik.errors,
-                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                                    `totalProgramsByLevel[${pIndex}].level.clarificationResponse`,
                                   )
                                 }
                               />
@@ -4001,7 +4058,7 @@ export default function AcademicInformation({
                             }
                             reply={getIn(
                               formik.values,
-                              `totalProgramsByLevel[${pIndex}].level.clarificationResponse`
+                              `totalProgramsByLevel[${pIndex}].level.clarificationResponse`,
                             )}
                           />
                         ) : null}
@@ -4023,41 +4080,49 @@ export default function AcademicInformation({
                           name={`programmes[${pIndex}].numberOfProgrammes`}
                           value={prog.numberOfProgrammes}
                           onChange={(e) => {
-                            // Allow only numbers and clamp to 50
-                            let val = e.target.value.replace(/[^0-9]/g, "");
+                            let val = e.target.value;
 
-                            // Prevent leading zeros
-                            if (val.length > 1 && val.startsWith("0")) {
-                              val = val.replace(/^0+/, "");
+                            // 1. Remove any character that is NOT a digit
+                            val = val.replace(/[^0-9]/g, "");
+
+                            // 2. Prevent leading zero: If the string starts with '0', remove it.
+                            // This handles both a single '0' and cases like '05'.
+                            if (val.startsWith("0")) {
+                              val = val.substring(1);
                             }
 
+                            // 3. Apply your specific business logic (max 50)
                             if (val === "") {
                               handleProgrammeChange(
                                 pIndex,
                                 "numberOfProgrammes",
-                                ""
+                                "",
+                                "",
                               );
                             } else if (Number(val) <= 50) {
                               handleProgrammeChange(
                                 pIndex,
                                 "numberOfProgrammes",
-                                val
+                                val,
+                                "",
                               );
                             } else {
+                              // If user tries to type something higher than 50, cap it at 50
                               handleProgrammeChange(
                                 pIndex,
                                 "numberOfProgrammes",
-                                "50"
+                                "50",
+                                "",
                               );
                             }
                           }}
                           onBlur={handleBlur}
                           error={
                             Boolean(
-                              errors?.programmes?.[pIndex]?.numberOfProgrammes
+                              errors?.programmes?.[pIndex]?.numberOfProgrammes,
                             ) &&
                             Boolean(
-                              touched?.programmes?.[pIndex]?.numberOfProgrammes
+                              touched?.programmes?.[pIndex]?.numberOfProgrammes,
                             )
                           }
                           helperText={
@@ -4088,7 +4153,7 @@ export default function AcademicInformation({
                                 value={
                                   getIn(
                                     formik.values,
-                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`,
                                   ) || ""
                                 }
                                 // 2) wire up change & blur
@@ -4098,21 +4163,21 @@ export default function AcademicInformation({
                                 error={Boolean(
                                   getIn(
                                     formik.touched,
-                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`,
                                   ) &&
-                                    getIn(
-                                      formik.errors,
-                                      `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
-                                    )
+                                  getIn(
+                                    formik.errors,
+                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`,
+                                  ),
                                 )}
                                 helperText={
                                   getIn(
                                     formik.touched,
-                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`,
                                   ) &&
                                   getIn(
                                     formik.errors,
-                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                                    `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`,
                                   )
                                 }
                               />
@@ -4128,7 +4193,7 @@ export default function AcademicInformation({
                             }
                             reply={getIn(
                               formik.values,
-                              `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`
+                              `totalProgramsByLevel[${pIndex}].numberOfPrograms.clarificationResponse`,
                             )}
                           />
                         ) : null}
@@ -4198,17 +4263,17 @@ export default function AcademicInformation({
                                       status
                                         ? true
                                         : formik?.values
-                                            ?.totalProgramsByLevel?.[pIndex]
-                                            ?.numberOfPrograms
-                                            ?.isClarificationRequired
-                                        ? false
-                                        : formik?.values
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.degreeName
-                                            ?.isClarificationRequired
-                                        ? false
-                                        : true
+                                              ?.totalProgramsByLevel?.[pIndex]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
+                                          ? false
+                                          : formik?.values
+                                                ?.programDisciplinesByLevel?.[
+                                                prog?.level
+                                              ]?.[dIndex]?.degreeName
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : true
                                     }
                                     autoComplete="off"
                                     fullWidth
@@ -4219,18 +4284,18 @@ export default function AcademicInformation({
                                         pIndex,
                                         dIndex,
                                         "degree",
-                                        e.target.value
+                                        e.target.value,
                                       )
                                     }
                                     onBlur={handleBlur}
                                     error={
                                       Boolean(
                                         errors?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.degree
+                                          ?.disciplines?.[dIndex]?.degree,
                                       ) &&
                                       Boolean(
                                         touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.degree
+                                          ?.disciplines?.[dIndex]?.degree,
                                       )
                                     }
                                     helperText={
@@ -4248,9 +4313,9 @@ export default function AcademicInformation({
                                       (degOpt) =>
                                         !getUsedDegrees(
                                           pIndex,
-                                          dIndex
+                                          dIndex,
                                         ).includes(degOpt.value) ||
-                                        degOpt.value === d.degree
+                                        degOpt.value === d.degree,
                                     )}
                                     sx={styeleTextDropdwon}
                                   />
@@ -4285,7 +4350,7 @@ export default function AcademicInformation({
                                           value={
                                             getIn(
                                               formik.values,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`,
                                             ) || ""
                                           }
                                           onChange={formik.handleChange} // or your setFieldValue, but see note below
@@ -4293,21 +4358,21 @@ export default function AcademicInformation({
                                           error={Boolean(
                                             getIn(
                                               formik.touched,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`,
                                             ) &&
-                                              getIn(
-                                                formik.errors,
-                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
-                                              )
+                                            getIn(
+                                              formik.errors,
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`,
+                                            ),
                                           )}
                                           helperText={
                                             getIn(
                                               formik.touched,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`,
                                             ) &&
                                             getIn(
                                               formik.errors,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`,
                                             )
                                           }
                                         />
@@ -4328,7 +4393,7 @@ export default function AcademicInformation({
                                       }
                                       reply={getIn(
                                         formik.values,
-                                        `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`
+                                        `programDisciplinesByLevel.${prog.level}[${dIndex}].degreeName.clarificationResponse`,
                                       )}
                                     />
                                   ) : null}
@@ -4353,17 +4418,17 @@ export default function AcademicInformation({
                                       status
                                         ? true
                                         : formik?.values
-                                            ?.totalProgramsByLevel?.[pIndex]
-                                            ?.numberOfPrograms
-                                            ?.isClarificationRequired
-                                        ? false
-                                        : formik?.values
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.specializationName
-                                            ?.isClarificationRequired
-                                        ? false
-                                        : true
+                                              ?.totalProgramsByLevel?.[pIndex]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
+                                          ? false
+                                          : formik?.values
+                                                ?.programDisciplinesByLevel?.[
+                                                prog?.level
+                                              ]?.[dIndex]?.specializationName
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : true
                                     }
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
@@ -4373,7 +4438,7 @@ export default function AcademicInformation({
                                         pIndex,
                                         dIndex,
                                         "specialization",
-                                        e.target.value
+                                        e.target.value,
                                       )
                                     }
                                     onBlur={handleBlur}
@@ -4381,12 +4446,12 @@ export default function AcademicInformation({
                                       Boolean(
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]
-                                          ?.specialization
+                                          ?.specialization,
                                       ) &&
                                       Boolean(
                                         touched?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]
-                                          ?.specialization
+                                          ?.specialization,
                                       )
                                     }
                                     helperText={
@@ -4429,7 +4494,7 @@ export default function AcademicInformation({
                                           value={
                                             getIn(
                                               formik.values,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`,
                                             ) || ""
                                           }
                                           onChange={formik.handleChange} // or your setFieldValue, but see note below
@@ -4437,21 +4502,21 @@ export default function AcademicInformation({
                                           error={Boolean(
                                             getIn(
                                               formik.touched,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`,
                                             ) &&
-                                              getIn(
-                                                formik.errors,
-                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
-                                              )
+                                            getIn(
+                                              formik.errors,
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`,
+                                            ),
                                           )}
                                           helperText={
                                             getIn(
                                               formik.touched,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`,
                                             ) &&
                                             getIn(
                                               formik.errors,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`,
                                             )
                                           }
                                         />
@@ -4472,7 +4537,7 @@ export default function AcademicInformation({
                                       }
                                       reply={getIn(
                                         formik.values,
-                                        `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`
+                                        `programDisciplinesByLevel.${prog.level}[${dIndex}].specializationName.clarificationResponse`,
                                       )}
                                     />
                                   ) : null}
@@ -4498,17 +4563,17 @@ export default function AcademicInformation({
                                       status
                                         ? true
                                         : formik?.values
-                                            ?.totalProgramsByLevel?.[pIndex]
-                                            ?.numberOfPrograms
-                                            ?.isClarificationRequired
-                                        ? false
-                                        : formik?.values
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.departmentName
-                                            ?.isClarificationRequired
-                                        ? false
-                                        : true
+                                              ?.totalProgramsByLevel?.[pIndex]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
+                                          ? false
+                                          : formik?.values
+                                                ?.programDisciplinesByLevel?.[
+                                                prog?.level
+                                              ]?.[dIndex]?.departmentName
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : true
                                     }
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
@@ -4518,18 +4583,18 @@ export default function AcademicInformation({
                                         pIndex,
                                         dIndex,
                                         "department",
-                                        e.target.value
+                                        e.target.value,
                                       )
                                     }
                                     onBlur={handleBlur}
                                     error={
                                       Boolean(
                                         errors?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.department
+                                          ?.disciplines?.[dIndex]?.department,
                                       ) &&
                                       Boolean(
                                         touched?.programmes?.[pIndex]
-                                          ?.disciplines?.[dIndex]?.department
+                                          ?.disciplines?.[dIndex]?.department,
                                       )
                                     }
                                     helperText={
@@ -4571,7 +4636,7 @@ export default function AcademicInformation({
                                           value={
                                             getIn(
                                               formik.values,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`,
                                             ) || ""
                                           }
                                           onChange={formik.handleChange} // or your setFieldValue, but see note below
@@ -4579,21 +4644,21 @@ export default function AcademicInformation({
                                           error={Boolean(
                                             getIn(
                                               formik.touched,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`,
                                             ) &&
-                                              getIn(
-                                                formik.errors,
-                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
-                                              )
+                                            getIn(
+                                              formik.errors,
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`,
+                                            ),
                                           )}
                                           helperText={
                                             getIn(
                                               formik.touched,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`,
                                             ) &&
                                             getIn(
                                               formik.errors,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`,
                                             )
                                           }
                                         />
@@ -4614,7 +4679,7 @@ export default function AcademicInformation({
                                       }
                                       reply={getIn(
                                         formik.values,
-                                        `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`
+                                        `programDisciplinesByLevel.${prog.level}[${dIndex}].departmentName.clarificationResponse`,
                                       )}
                                     />
                                   ) : null}
@@ -4633,17 +4698,17 @@ export default function AcademicInformation({
                                       status
                                         ? true
                                         : formik?.values
-                                            ?.totalProgramsByLevel?.[pIndex]
-                                            ?.numberOfPrograms
-                                            ?.isClarificationRequired
-                                        ? false
-                                        : formik?.values
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.sraRecognitionStatus
-                                            ?.isClarificationRequired
-                                        ? false
-                                        : true
+                                              ?.totalProgramsByLevel?.[pIndex]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
+                                          ? false
+                                          : formik?.values
+                                                ?.programDisciplinesByLevel?.[
+                                                prog?.level
+                                              ]?.[dIndex]?.sraRecognitionStatus
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : true
                                     }
                                     fullWidth
                                     name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
@@ -4653,7 +4718,7 @@ export default function AcademicInformation({
                                         pIndex,
                                         dIndex,
                                         "sRARecognition",
-                                        e.target.value
+                                        e.target.value,
                                       )
                                     }
                                     onBlur={handleBlur}
@@ -4661,12 +4726,12 @@ export default function AcademicInformation({
                                       Boolean(
                                         errors?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]
-                                          ?.sRARecognition
+                                          ?.sRARecognition,
                                       ) &&
                                       Boolean(
                                         touched?.programmes?.[pIndex]
                                           ?.disciplines?.[dIndex]
-                                          ?.sRARecognition
+                                          ?.sRARecognition,
                                       )
                                     }
                                     helperText={
@@ -4728,7 +4793,7 @@ export default function AcademicInformation({
                                           value={
                                             getIn(
                                               formik.values,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`,
                                             ) || ""
                                           }
                                           onChange={formik.handleChange} // or your setFieldValue, but see note below
@@ -4736,21 +4801,21 @@ export default function AcademicInformation({
                                           error={Boolean(
                                             getIn(
                                               formik.touched,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`,
                                             ) &&
-                                              getIn(
-                                                formik.errors,
-                                                `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
-                                              )
+                                            getIn(
+                                              formik.errors,
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`,
+                                            ),
                                           )}
                                           helperText={
                                             getIn(
                                               formik.touched,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`,
                                             ) &&
                                             getIn(
                                               formik.errors,
-                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                              `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`,
                                             )
                                           }
                                         />
@@ -4771,7 +4836,7 @@ export default function AcademicInformation({
                                       }
                                       reply={getIn(
                                         formik.values,
-                                        `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`
+                                        `programDisciplinesByLevel.${prog.level}[${dIndex}].sraRecognitionStatus.clarificationResponse`,
                                       )}
                                     />
                                   ) : null}
