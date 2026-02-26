@@ -23,12 +23,13 @@ import CEATCSlice from "./ISARSlices/AutonomousCollege/communityengagement";
 import RARATCSlice from "./ISARSlices/AutonomousCollege/ruralandremote";
 import MLTATCSlice from "./ISARSlices/AutonomousCollege/multidisciplinaryeducation";
 import RSATCSlice from "./ISARSlices/AutonomousCollege/researchintensive";
-
+import mentor from "./mentor/mentorSlice";
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
 // const persistedThemeState = loadThemeValueState();
 const store = configureStore({
   reducer: {
+    mentor: mentor,
     ui: uiHelperSlice,
     institute: instituteSlice,
     alert: alertReducer,

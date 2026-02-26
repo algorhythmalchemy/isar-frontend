@@ -483,7 +483,7 @@ export default function TicketOverview() {
                           onClick={(e) =>
                             handlePreview(
                               e,
-                              row.mediaIds[row.mediaIds.length - 1]
+                              row.mediaIds[row.mediaIds.length - 1],
                             )
                           }
                         >

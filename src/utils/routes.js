@@ -100,6 +100,15 @@ const routes = {
   MANAGE_MEETINGS_PO: "/meeting/manage-meeting-po",
   FILE_LISTING: "/filelist",
   CREATE_MEETING: "/meeting/create-meeting",
+
+  //Mentor Admin
+  MANAGE_ViEW_APPREVOED_MENTORS: "/managementor/manage_approved_mentors",
+  MANAGE_MENTOR_LIST: "/managementor/mentorList",
+  MANAGE_MENTOR: "/managementor/view_mentor",
+
+  //Mentor User
+  MENTOR_VIEW_ACCEPTED: "/managementor/view_accepted",
+  MENTOR_VIEW_REQUSTED: "/managementor/view_requested",
 };
 
 export default routes;

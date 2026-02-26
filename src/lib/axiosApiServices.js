@@ -1934,7 +1934,7 @@ export const getSupportDataStatus = async (pageno, size, status) => {
 //Mentor support
 export const getApprovedMentorList = async (instituteId, pageno, size) => {
   const token = getAuthToken();
-  const path = `mentor/approved/get-all/institute/${instituteId}?pageNo=${pageno}&size=${size}`;
+  const path = `/mentor/approved/get-all/institute/${instituteId}?pageNo=${pageno}&size=${size}`;
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };
@@ -1949,6 +1949,6 @@ export const getMentorDetails = async (id) => {
 export const requestMentorShip = async (mentorId, instituteId) => {
   const token = getAuthToken();
   const path = `/mentor/uuid/${mentorId}/institute/request/${instituteId}`;
-  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  const res = await axiosInstance(BASE_URL_STG, token).post(path);
   return res && res.data ? res.data : null;
 };

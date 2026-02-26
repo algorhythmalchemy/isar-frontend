@@ -44,6 +44,17 @@ export const sidebarItems = [
     children: [{ text: "manage_irba_assigned", path: routes?.IRBATABLE }],
   },
   // {
+  //   text: "Ims",
+  //   type: "accordion",
+  //   roles: [ROLES?.COORDINATOR],
+  //   children: [
+  //     { text: "Category Management", path: routes?.CATEGORY },
+  //     { text: "Role Management", path: routes?.ROLES },
+  //     { text: "Staff Management", path: routes?.STAFF },
+  //     { text: "Ticket Overview", path: routes?.TICKET_OVERVIEW },
+  //   ],
+  // },
+  // {
   //   text: "manageisar",
   //   type: "accordion",
   //   roles: [ROLES?.TEAMLEAD],
@@ -171,6 +182,28 @@ export const sidebarItems = [
     path: routes?.VIEWDEAN,
     roles: [ROLES?.ADMIN],
   },
+  {
+    text: "Manage Mentor",
+    roles: [ROLES?.ADMIN],
+    type: "accordion",
+    children: [
+      {
+        text: "View Registered Mentors",
+        path: routes?.MANAGE_MENTOR,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: " View Approved Mentors",
+        path: routes?.MANAGE_ViEW_APPREVOED_MENTORS,
+        roles: [ROLES?.ADMIN],
+      },
+      // {
+      //   text: "Mentor List",
+      //   path: routes?.MANAGE_MENTOR_LIST,
+      //   roles: [ROLES?.ADMIN],
+      // },
+    ],
+  },
 
   {
     text: "manage_isar",
@@ -192,14 +225,9 @@ export const sidebarItems = [
   },
   {
     text: "Mentor Support",
-    type: "accordion",
+    type: "text",
     roles: [ROLES?.HEI],
-    children: [
-      {
-        text: "mentor_support",
-        path: routes?.MENTOR_SUPPORT,
-      },
-    ],
+    path: routes?.MENTOR_SUPPORT,
   },
   {
     text: "reports",
@@ -291,7 +319,7 @@ export const sidebarItems = [
   {
     text: "ims",
     type: "accordion",
-    roles: [ROLES?.IRBAADMIN],
+    roles: [ROLES?.IRBAADMIN, ROLES?.COORDINATOR],
     children: [
       // { text: "Role Management", path: routes?.ROLES },
       // { text: "Category Management", path: routes?.CATEGORY },
@@ -361,6 +389,23 @@ export const sidebarItems = [
       //   path: routes?.CHATBOTAGENT,
       //   roles: [ROLES?.COORDINATOR],
       // },
+    ],
+  },
+  {
+    text: "Mentor",
+    type: "accordion",
+    roles: [ROLES?.MENTOR],
+    children: [
+      {
+        text: "View Requested Institute",
+        path: routes?.MENTOR_VIEW_REQUSTED,
+        roles: [ROLES?.MENTOR],
+      },
+      {
+        text: "View Accepted Institute",
+        path: routes?.MENTOR_VIEW_ACCEPTED,
+        roles: [ROLES?.MENTOR],
+      },
     ],
   },
 ];

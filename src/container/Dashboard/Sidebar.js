@@ -54,7 +54,7 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
     const activeParent = filteredItems?.find(
       (item) =>
         item.type === "accordion" &&
-        item.children.some((child) => child.path === currentPath)
+        item.children.some((child) => child.path === currentPath),
     );
 
     if (activeParent) {

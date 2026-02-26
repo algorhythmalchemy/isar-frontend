@@ -111,7 +111,7 @@ export default function AuthGuard({ children }) {
   // keep normalized route and routeConfig stable
   const normalizedPath = useMemo(
     () => normalizePath(router.route),
-    [router.route]
+    [router.route],
   );
   const routeConfig = useMemo(() => {
     const cfg = routesConfig?.[normalizedPath];
@@ -260,7 +260,7 @@ export default function AuthGuard({ children }) {
         return false;
       }
     },
-    [router]
+    [router],
   );
 
   // main authorization side-effects

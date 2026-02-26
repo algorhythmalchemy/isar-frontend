@@ -30,6 +30,7 @@ const routesConfig = {
       ROLES?.DEAN,
       // ROLES?.TEAMLEAD,
       ROLES?.PROCESSOWNER,
+      ROLES?.MENTOR,
     ],
   },
 
@@ -53,6 +54,7 @@ const routesConfig = {
       // ROLES?.DEAN,
       // ROLES?.TEAMLEAD,
       ROLES?.PROCESSOWNER,
+      ROLES?.MENTOR,
     ],
   },
 
@@ -70,6 +72,7 @@ const routesConfig = {
       // ROLES?.DEAN,
       // ROLES?.TEAMLEAD,
       ROLES?.PROCESSOWNER,
+      ROLES?.MENTOR,
     ],
   },
 
@@ -267,7 +270,7 @@ const routesConfig = {
   [routes?.TICKET_RESLOVED]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.IRBAADMIN],
+    allowedRoles: [ROLES?.IRBAADMIN, ROLES?.COORDINATOR],
   },
   [routes?.TICKET_STATUS]: {
     guestOnly: false,
@@ -277,7 +280,12 @@ const routesConfig = {
   [routes?.TICKET_VIEW]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.IRBAADMIN, ROLES?.HEI, ROLES?.ADMIN],
+    allowedRoles: [
+      ROLES?.IRBAADMIN,
+      ROLES?.COORDINATOR,
+      ROLES?.HEI,
+      ROLES?.ADMIN,
+    ],
   },
   [routes?.ADMIN_24_7]: {
     guestOnly: false,
@@ -304,6 +312,7 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
+
   //processOwner
   [routes?.MANAGE_MEETINGS_PO]: {
     guestOnly: false,
@@ -398,6 +407,35 @@ const routesConfig = {
     protected: true,
     guestOnly: false,
     allowedRoles: [ROLES?.HEI],
+  },
+
+  //admin mentor routes
+  [routes?.MANAGE_MENTOR]: {
+    protected: true,
+    guestOnly: false,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.MANAGE_ViEW_APPREVOED_MENTORS]: {
+    protected: true,
+    guestOnly: false,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.MANAGE_MENTOR_LIST]: {
+    protected: true,
+    guestOnly: false,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+
+  // mentor user routes
+  [routes?.MENTOR_VIEW_ACCEPTED]: {
+    protected: true,
+    guestOnly: false,
+    allowedRoles: [ROLES?.MENTOR],
+  },
+  [routes?.MENTOR_VIEW_REQUSTED]: {
+    protected: true,
+    guestOnly: false,
+    allowedRoles: [ROLES?.MENTOR],
   },
 };
 
