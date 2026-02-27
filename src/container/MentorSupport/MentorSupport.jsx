@@ -183,6 +183,10 @@ const MentorSupport = () => {
     setSelectedMentor(null);
   };
 
+  const isAnyAccepted = mentorList.some(
+    (mentor) => mentor.instituteStatus?.toUpperCase() === "ACCEPT",
+  );
+
   return (
     <Grid container direction={"column"} spacing={3}>
       {/* --- Header --- */}
@@ -218,73 +222,71 @@ const MentorSupport = () => {
 
             <TableBody>
               {mentorList.length > 0 ? (
-                mentorList.map((row, index) => {
-                  const status = row.instituteStatus?.toUpperCase(); // normalize to uppercase
+                [...mentorList]
+                  .sort((a, b) => {
+                    const statusA = a.instituteStatus?.toUpperCase();
+                    const statusB = b.instituteStatus?.toUpperCase();
 
-                  let actionButton = null;
+                    if (statusA === "ACCEPT" && statusB !== "ACCEPT") return -1;
+                    if (statusA !== "ACCEPT" && statusB === "ACCEPT") return 1;
+                    return 0;
+                  })
+                  .map((row, index) => {
+                    const status = row.instituteStatus?.toUpperCase(); // normalize to uppercase
 
-                  if (status === "NOT_REQUEST") {
-                    actionButton = (
-                      <Button
-                        variant="outlined"
-                        size="small"
-                        color="secondary"
-                        onClick={() => handleRequest(row)}
-                      >
-                        {t("Request")}
-                      </Button>
-                    );
-                  } else if (status === "REQUEST") {
-                    actionButton = (
-                      <Button
-                        variant="outlined"
-                        size="small"
-                        color="warning"
-                        disabled
-                      >
-                        {t("Requested")}
-                      </Button>
-                    );
-                  } else if (status === "APPROVED") {
-                    actionButton = (
-                      <Button
-                        variant="contained"
-                        size="small"
-                        color="success"
-                        disabled
-                      >
-                        {t("Approved")}
-                      </Button>
-                    );
-                  }
+                    let actionButton = null;
 
-                  return (
-                    <TableRow key={row.userId || index} hover>
-                      <TableCell>{row.name || "N/A"}</TableCell>
-                      <TableCell>{row.emailId || "N/A"}</TableCell>
-                      <TableCell>{row.mobile || "N/A"}</TableCell>
-                      <TableCell align="center">
-                        <Box
-                          sx={{
-                            display: "flex",
-                            gap: 1,
-                            justifyContent: "center",
-                          }}
+                    if (status === "ACCEPT") {
+                      actionButton = (
+                        <Button
+                          variant="contained"
+                          size="small"
+                          color="success"
+                          disabled
                         >
-                          <Button
-                            variant="contained"
-                            size="small"
-                            onClick={() => handleView(row.userId)}
-                            sx={{ textTransform: "none" }}
+                          {t("Accepted")}
+                        </Button>
+                      );
+                    } else if (!isAnyAccepted && status === "NOT_REQUEST") {
+                      actionButton = (
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          color="secondary"
+                          onClick={() => handleRequest(row)}
+                        >
+                          {t("Request")}
+                        </Button>
+                      );
+                    }
+
+                    return (
+                      <TableRow key={row.userId || index} hover>
+                        <TableCell>{row.name || "N/A"}</TableCell>
+                        <TableCell>{row.emailId || "N/A"}</TableCell>
+                        <TableCell>{row.mobile || "N/A"}</TableCell>
+                        <TableCell align="center">
+                          <Box
+                            sx={{
+                              display: "flex",
+                              gap: 1,
+                              justifyContent: "center",
+                            }}
                           >
-                            {t("View")}
-                          </Button>
-                          {actionButton}
-                        </Box>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })
+                            <Button
+                              variant="contained"
+                              size="small"
+                              onClick={() => handleView(row.userId)}
+                              sx={{ textTransform: "none" }}
+                            >
+                              {t("View")}
+                            </Button>
+                            {actionButton}
+                          </Box>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })
               ) : (
                 <TableRow>
                   <TableCell colSpan={5} align="center" sx={{ py: 3 }}>
